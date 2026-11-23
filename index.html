@@ -18,6 +18,7 @@
             --text-secondary: #64748b;
             --accent: #2563eb;
             --accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --premium-gradient: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
             --bubble-bot: rgba(241, 245, 249, 0.9);
             --bubble-user: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             --border: rgba(226, 232, 240, 0.6);
@@ -27,6 +28,7 @@
             --success: #10b981;
             --error: #ef4444;
             --warning: #f59e0b;
+            --premium: #f59e0b;
         }
 
         [data-theme="dark"] {
@@ -122,17 +124,17 @@
 
         .header-actions {
             display: flex;
-            gap: 8px;
+            gap: 6px;
             align-items: center;
         }
 
         .icon-btn {
             background: none;
             border: none;
-            font-size: 22px;
+            font-size: 20px;
             cursor: pointer;
-            padding: 8px;
-            border-radius: 12px;
+            padding: 6px;
+            border-radius: 10px;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             display: flex;
             align-items: center;
@@ -141,50 +143,95 @@
             overflow: hidden;
         }
 
-        .icon-btn::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(37, 99, 235, 0.1);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-
-        .icon-btn:hover::before {
-            width: 300px;
-            height: 300px;
-        }
-
         .icon-btn:hover {
             background: var(--border);
-            transform: scale(1.1) rotate(5deg);
+            transform: scale(1.1);
         }
 
         .icon-btn:active {
-            transform: scale(0.9) rotate(-5deg);
+            transform: scale(0.9);
+        }
+
+        .premium-btn {
+            background: var(--premium-gradient);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+            transition: all 0.3s;
+            animation: premiumGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes premiumGlow {
+            0%, 100% { box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4); }
+            50% { box-shadow: 0 4px 20px rgba(245, 158, 11, 0.7); }
+        }
+
+        .premium-btn:hover {
+            transform: scale(1.05);
         }
 
         .clear-btn {
             background: none;
             border: none;
             color: var(--text-secondary);
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 500;
             cursor: pointer;
-            padding: 8px 12px;
-            border-radius: 12px;
+            padding: 6px 10px;
+            border-radius: 10px;
             transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
         }
 
         .clear-btn:hover {
             background: var(--border);
             color: var(--text);
+        }
+
+        .usage-counter {
+            position: fixed;
+            top: 75px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--surface);
+            backdrop-filter: var(--blur);
+            -webkit-backdrop-filter: var(--blur);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            z-index: 90;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+        }
+
+        .usage-counter.warning {
+            color: var(--warning);
+            border-color: var(--warning);
+        }
+
+        .usage-counter.danger {
+            color: var(--error);
+            border-color: var(--error);
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(-50%); }
+            25% { transform: translateX(calc(-50% - 5px)); }
+            75% { transform: translateX(calc(-50% + 5px)); }
         }
 
         .screen {
@@ -201,7 +248,7 @@
             animation: fadeIn 0.3s ease;
         }
 
-        #about-screen {
+        #about-screen, #premium-screen, #knowledge-screen {
             overflow-y: auto;
             overflow-x: hidden;
             -webkit-overflow-scrolling: touch;
@@ -216,7 +263,7 @@
             flex: 1;
             overflow-y: auto;
             overflow-x: hidden;
-            padding: 20px 16px 140px;
+            padding: 40px 16px 140px;
             display: flex;
             flex-direction: column;
             gap: 18px;
@@ -224,18 +271,9 @@
             -webkit-overflow-scrolling: touch;
         }
 
-        .chat-area::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        .chat-area::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        .chat-area::-webkit-scrollbar-thumb {
-            background: var(--border);
-            border-radius: 3px;
-        }
+        .chat-area::-webkit-scrollbar { width: 6px; }
+        .chat-area::-webkit-scrollbar-track { background: transparent; }
+        .chat-area::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 
         .msg-wrap {
             display: flex;
@@ -250,14 +288,8 @@
         }
 
         @keyframes messageIn {
-            from {
-                opacity: 0;
-                transform: translateY(25px) scale(0.95);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            from { opacity: 0; transform: translateY(25px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .avatar {
@@ -273,18 +305,9 @@
             color: white;
             font-size: 18px;
             box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-            transition: transform 0.3s;
         }
 
-        .avatar:hover {
-            transform: scale(1.1) rotate(5deg);
-        }
-
-        .avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
 
         .msg {
             padding: 14px 17px;
@@ -296,9 +319,7 @@
             transition: transform 0.2s, box-shadow 0.2s;
         }
 
-        .msg:hover {
-            transform: translateY(-2px);
-        }
+        .msg:hover { transform: translateY(-2px); }
 
         .msg.bot {
             background: var(--bubble-bot);
@@ -309,10 +330,6 @@
             box-shadow: var(--shadow);
         }
 
-        .msg.bot:hover {
-            box-shadow: var(--shadow-lg);
-        }
-
         .msg.user {
             background: var(--bubble-user);
             color: #fff;
@@ -320,47 +337,8 @@
             box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
         }
 
-        .msg.user:hover {
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
-        }
-
-        .msg strong {
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        .msg.user strong {
-            color: #fff;
-        }
-
-        .msg-actions {
-            display: flex;
-            gap: 8px;
-            margin-top: 8px;
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .msg-wrap:hover .msg-actions {
-            opacity: 1;
-        }
-
-        .msg-action-btn {
-            background: var(--surface-solid);
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
-            padding: 4px 8px;
-            border-radius: 8px;
-            font-size: 12px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .msg-action-btn:hover {
-            background: var(--accent);
-            color: white;
-            border-color: var(--accent);
-        }
+        .msg strong { color: var(--accent); font-weight: 700; }
+        .msg.user strong { color: #fff; }
 
         .typing-cursor {
             display: inline-block;
@@ -381,7 +359,6 @@
             flex-wrap: wrap;
             gap: 8px;
             margin-top: 12px;
-            animation: fadeIn 0.4s ease;
         }
 
         .suggestion-btn {
@@ -401,11 +378,12 @@
             color: white;
             border-color: var(--accent);
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
         }
 
-        .suggestion-btn:active {
-            transform: translateY(0) scale(0.95);
+        .suggestion-btn.premium {
+            background: var(--premium-gradient);
+            color: white;
+            border: none;
         }
 
         .input-area {
@@ -423,7 +401,6 @@
             align-items: end;
             z-index: 95;
             box-shadow: var(--shadow);
-            transition: all 0.3s ease;
         }
 
         input {
@@ -442,7 +419,6 @@
             outline: none;
             border-color: var(--accent);
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-            transform: scale(1.02);
         }
 
         .btn {
@@ -455,37 +431,11 @@
             font-size: 22px;
             border: none;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
+            transition: all 0.3s;
             flex-shrink: 0;
         }
 
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-
-        .btn:active::before {
-            width: 300px;
-            height: 300px;
-        }
-
-        .btn:active {
-            transform: scale(0.92);
-        }
-
-        .btn:hover {
-            transform: scale(1.05);
-        }
+        .btn:active { transform: scale(0.92); }
 
         .send-btn {
             background: var(--accent-gradient);
@@ -493,18 +443,10 @@
             box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
         }
 
-        .send-btn:hover {
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
-        }
-
         .mic-btn {
             background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             color: white;
             box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
-        }
-
-        .mic-btn:hover {
-            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
         }
 
         .nav-bar {
@@ -520,7 +462,6 @@
             border-top: 1px solid var(--border);
             z-index: 100;
             box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
         }
 
         .nav-item {
@@ -529,12 +470,13 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-size: 12.5px;
+            font-size: 11px;
             font-weight: 600;
             color: var(--text-secondary);
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.3s;
             position: relative;
+            gap: 4px;
         }
 
         .nav-item::before {
@@ -550,21 +492,9 @@
             transition: width 0.3s;
         }
 
-        .nav-item.active {
-            color: var(--accent);
-        }
-
-        .nav-item.active::before {
-            width: 40px;
-        }
-
-        .nav-item:active {
-            transform: scale(0.95);
-        }
-
-        .nav-item:hover {
-            background: var(--border);
-        }
+        .nav-item.active { color: var(--accent); }
+        .nav-item.active::before { width: 40px; }
+        .nav-item:active { transform: scale(0.95); }
 
         .thinking {
             font-style: italic;
@@ -587,102 +517,291 @@
             animation: thinking 1.4s infinite;
         }
 
-        .thinking-dots span:nth-child(2) {
-            animation-delay: 0.2s;
-        }
-
-        .thinking-dots span:nth-child(3) {
-            animation-delay: 0.4s;
-        }
+        .thinking-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .thinking-dots span:nth-child(3) { animation-delay: 0.4s; }
 
         @keyframes thinking {
-            0%, 60%, 100% {
-                transform: translateY(0);
-                opacity: 0.7;
-            }
-            30% {
-                transform: translateY(-10px);
-                opacity: 1;
-            }
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.7; }
+            30% { transform: translateY(-10px); opacity: 1; }
         }
 
-        .about-content {
+        .content-wrapper {
             padding: 30px 20px 100px;
             max-width: 560px;
             margin: 0 auto;
             width: 100%;
         }
 
-        .about-card {
+        .card {
             background: var(--surface);
             backdrop-filter: var(--blur);
             -webkit-backdrop-filter: var(--blur);
             border: 1px solid var(--border);
             border-radius: 24px;
             padding: 32px 24px;
-            text-align: center;
             box-shadow: var(--shadow-lg);
-            transition: transform 0.3s;
+            margin-bottom: 20px;
         }
 
-        .about-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .about-logo {
-            width: 96px;
-            height: 96px;
-            margin: 0 auto 20px;
-            border-radius: 24px;
-            overflow: hidden;
-            background: var(--accent-gradient);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 48px;
-            box-shadow: 0 8px 32px rgba(37, 99, 235, 0.3);
-            animation: logoPulse 2s ease-in-out infinite;
-        }
-
-        @keyframes logoPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-
-        .about-logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .about-card h2 {
-            margin: 0;
-            font-size: 28px;
+        .card-title {
+            font-size: 22px;
             font-weight: 800;
+            margin: 0 0 16px 0;
             background: var(--accent-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
-        .about-version {
-            color: var(--accent);
-            margin: 8px 0 24px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .about-info {
-            text-align: left;
+        .card-text {
             font-size: 14.8px;
             line-height: 1.8;
+            color: var(--text);
         }
 
-        .about-info strong {
+        .card-text strong {
             color: var(--accent);
             font-weight: 700;
         }
 
+        /* PREMIUM PAGE */
+        .premium-hero {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .premium-icon {
+            font-size: 72px;
+            margin-bottom: 16px;
+            animation: premiumFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes premiumFloat {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .premium-title {
+            font-size: 32px;
+            font-weight: 900;
+            background: var(--premium-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0 0 8px 0;
+        }
+
+        .premium-subtitle {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin: 0 0 24px 0;
+        }
+
+        .plans-grid {
+            display: grid;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .plan-card {
+            background: var(--surface-solid);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+            position: relative;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .plan-card.popular {
+            border-color: var(--premium);
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, rgba(239, 68, 68, 0.05) 100%);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -10px;
+            right: 16px;
+            background: var(--premium-gradient);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .plan-name {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 0 0 4px 0;
+        }
+
+        .plan-price {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--accent);
+            margin: 8px 0;
+        }
+
+        .plan-price span {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin: 16px 0 0 0;
+        }
+
+        .plan-features li {
+            padding: 6px 0;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        .plan-features li.disabled {
+            color: var(--text-secondary);
+            opacity: 0.5;
+        }
+
+        .plan-features li.disabled::before {
+            content: '✗';
+            color: var(--error);
+        }
+
+        .upgrade-btn {
+            width: 100%;
+            background: var(--premium-gradient);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+            transition: all 0.3s;
+            margin-top: 16px;
+        }
+
+        .upgrade-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 24px rgba(245, 158, 11, 0.6);
+        }
+
+        /* KNOWLEDGE PAGE */
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: 16px;
+            padding: 32px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: var(--surface-solid);
+        }
+
+        .upload-zone:hover {
+            border-color: var(--accent);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .upload-zone.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .knowledge-list {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .knowledge-item {
+            background: var(--surface-solid);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        .knowledge-item-text {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .knowledge-item-weight {
+            font-size: 11px;
+            color: var(--text-secondary);
+            background: var(--border);
+            padding: 2px 8px;
+            border-radius: 8px;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: var(--error);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .add-knowledge-form {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .add-knowledge-form input {
+            flex: 1;
+            padding: 12px 16px;
+            font-size: 14px;
+        }
+
+        .add-knowledge-form button {
+            padding: 12px 20px;
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* TOAST */
         .toast {
             position: fixed;
             top: 100px;
@@ -697,6 +816,7 @@
             opacity: 0;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             border: 1px solid var(--border);
+            max-width: 90%;
         }
 
         .toast.show {
@@ -704,18 +824,12 @@
             opacity: 1;
         }
 
-        .toast.success {
-            border-left: 4px solid var(--success);
-        }
+        .toast.success { border-left: 4px solid var(--success); }
+        .toast.error { border-left: 4px solid var(--error); }
+        .toast.warning { border-left: 4px solid var(--warning); }
+        .toast.premium { border-left: 4px solid var(--premium); background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(239, 68, 68, 0.1) 100%); }
 
-        .toast.error {
-            border-left: 4px solid var(--error);
-        }
-
-        .toast.warning {
-            border-left: 4px solid var(--warning);
-        }
-
+        /* ONBOARDING */
         .onboarding-overlay {
             position: fixed;
             top: 0;
@@ -729,12 +843,9 @@
             display: none;
             align-items: center;
             justify-content: center;
-            animation: fadeIn 0.3s ease;
         }
 
-        .onboarding-overlay.show {
-            display: flex;
-        }
+        .onboarding-overlay.show { display: flex; }
 
         .onboarding-card {
             background: var(--surface-solid);
@@ -745,28 +856,18 @@
             text-align: center;
             box-shadow: var(--shadow-lg);
             animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(50px) scale(0.9);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            from { opacity: 0; transform: translateY(50px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .onboarding-icon {
             font-size: 64px;
             margin-bottom: 20px;
-            animation: bounce 2s infinite;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
         }
 
         .onboarding-title {
@@ -784,6 +885,7 @@
             line-height: 1.6;
             color: var(--text-secondary);
             margin-bottom: 24px;
+            text-align: left;
         }
 
         .onboarding-btn {
@@ -795,70 +897,90 @@
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s;
             box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+            width: 100%;
         }
 
-        .onboarding-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1500;
+            display: none;
+            align-items: center;
+            justify-content: center;
         }
 
-        .onboarding-btn:active {
-            transform: scale(0.95);
+        .modal-overlay.show { display: flex; }
+
+        .modal {
+            background: var(--surface-solid);
+            border-radius: 24px;
+            padding: 32px 24px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modal-icon {
+            font-size: 56px;
+            margin-bottom: 16px;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .modal-text {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .modal-btn.primary {
+            background: var(--premium-gradient);
+            color: white;
+        }
+
+        .modal-btn.secondary {
+            background: var(--border);
+            color: var(--text);
         }
 
         @media (max-width: 480px) {
-            .msg-wrap {
-                max-width: 90%;
-            }
-            
-            .about-card {
-                padding: 24px 18px;
-            }
-            
-            .about-content {
-                padding: 20px 16px 100px;
-            }
-            
-            .header-actions {
-                gap: 6px;
-            }
-            
-            .clear-btn {
-                font-size: 12px;
-                padding: 6px 10px;
-            }
-
-            .icon-btn {
-                font-size: 20px;
-                padding: 6px;
-            }
-
-            .onboarding-card {
-                padding: 24px 18px;
-            }
-
-            .onboarding-icon {
-                font-size: 48px;
-            }
-
-            .onboarding-title {
-                font-size: 20px;
-            }
-
-            .onboarding-text {
-                font-size: 14px;
-            }
-
-            .suggestions {
-                gap: 6px;
-            }
-
-            .suggestion-btn {
-                font-size: 12px;
-                padding: 6px 12px;
-            }
+            .msg-wrap { max-width: 90%; }
+            .card { padding: 24px 18px; }
+            .content-wrapper { padding: 20px 16px 100px; }
+            .premium-title { font-size: 26px; }
+            .plan-price { font-size: 24px; }
+            .nav-item { font-size: 10px; }
         }
     </style>
 </head>
@@ -867,80 +989,189 @@
     <div class="header">
         <div class="logo">GmOne</div>
         <div class="header-actions">
-            <button class="icon-btn theme-toggle" id="theme-toggle" aria-label="Переключить тему">
-                <span class="icon">🌙</span>
+            <button class="premium-btn" id="premium-btn" aria-label="Премиум">
+                <span>⭐</span><span>PRO</span>
             </button>
-            <button class="icon-btn" id="tts-btn" aria-label="Включить/выключить озвучку">🔊</button>
-            <button class="clear-btn" id="clear-btn" aria-label="Очистить чат">Очистить</button>
+            <button class="icon-btn" id="theme-toggle" aria-label="Тема"><span class="icon">🌙</span></button>
+            <button class="icon-btn" id="tts-btn" aria-label="Озвучка">🔊</button>
+            <button class="clear-btn" id="clear-btn">Очистить</button>
         </div>
+    </div>
+
+    <div class="usage-counter" id="usage-counter">
+        <span>💬</span>
+        <span id="usage-text">0 / 50 сообщений</span>
     </div>
 
     <div id="chat-screen" class="screen active">
         <div class="chat-area" id="chat" role="log" aria-live="polite"></div>
     </div>
 
-    <div id="about-screen" class="screen">
-        <div class="about-content">
-            <div class="about-card">
-                <div class="about-logo">
-                    <img src="logo.png" alt="GmOne Logo" onerror="this.style.display='none'; this.parentElement.textContent='🧠';">
-                </div>
-                <h2>GmOne</h2>
-                <p class="about-version">v3.1</p>
+    <div id="knowledge-screen" class="screen">
+        <div class="content-wrapper">
+            <div class="card">
+                <h2 class="card-title">📚 База знаний</h2>
+                <p class="card-text" style="margin-bottom: 16px;">
+                    Добавляй свои факты — бот будет использовать их в ответах. 
+                    <strong>Free:</strong> до 15 фактов. <strong>Pro:</strong> до 500.
+                </p>
                 
-                <div class="about-info">
+                <div class="upload-zone" id="upload-zone">
+                    <div class="upload-icon">📄</div>
+                    <div style="font-weight: 600; margin-bottom: 4px;">Загрузить документ</div>
+                    <div style="font-size: 13px; color: var(--text-secondary);">PDF, TXT (Pro функция)</div>
+                </div>
+
+                <div class="add-knowledge-form">
+                    <input type="text" id="new-knowledge" placeholder="Добавить новый факт...">
+                    <button id="add-knowledge-btn">+</button>
+                </div>
+
+                <div class="knowledge-list" id="knowledge-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="premium-screen" class="screen">
+        <div class="content-wrapper">
+            <div class="card">
+                <div class="premium-hero">
+                    <div class="premium-icon">⭐</div>
+                    <h1 class="premium-title">GmOne Premium</h1>
+                    <p class="premium-subtitle">Раскрой весь потенциал автономного ИИ</p>
+                </div>
+
+                <div class="plans-grid">
+                    <div class="plan-card" data-plan="free">
+                        <h3 class="plan-name">Free</h3>
+                        <div class="plan-price">0₽</div>
+                        <ul class="plan-features">
+                            <li>50 сообщений в день</li>
+                            <li>15 фактов в базе знаний</li>
+                            <li>Базовые команды</li>
+                            <li class="disabled">Загрузка документов</li>
+                            <li class="disabled">Экспорт в PDF</li>
+                            <li class="disabled">Кастомизация</li>
+                        </ul>
+                    </div>
+
+                    <div class="plan-card popular" data-plan="pro">
+                        <div class="plan-badge">⭐ ПОПУЛЯРНЫЙ</div>
+                        <h3 class="plan-name">Pro</h3>
+                        <div class="plan-price">490₽ <span>/мес</span></div>
+                        <ul class="plan-features">
+                            <li>∞ сообщений</li>
+                            <li>500 фактов в базе знаний</li>
+                            <li>Все команды + приоритет</li>
+                            <li>Загрузка PDF/TXT</li>
+                            <li>Экспорт в PDF</li>
+                            <li>Кастомное имя и аватар</li>
+                        </ul>
+                        <button class="upgrade-btn" data-plan="pro">Выбрать Pro</button>
+                    </div>
+
+                    <div class="plan-card" data-plan="business">
+                        <h3 class="plan-name">Business</h3>
+                        <div class="plan-price">2990₽ <span>/мес</span></div>
+                        <ul class="plan-features">
+                            <li>Всё из Pro</li>
+                            <li>∞ фактов в базе знаний</li>
+                            <li>White-label решение</li>
+                            <li>API доступ</li>
+                            <li>Приоритетная поддержка</li>
+                            <li>Командный доступ</li>
+                        </ul>
+                        <button class="upgrade-btn" data-plan="business">Связаться с нами</button>
+                    </div>
+                </div>
+
+                <div style="text-align: center; font-size: 13px; color: var(--text-secondary); margin-top: 16px;">
+                    🔒 100% приватность • 💳 Отмена в любой момент • 🎁 7 дней бесплатно
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="about-screen" class="screen">
+        <div class="content-wrapper">
+            <div class="card">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="width: 96px; height: 96px; margin: 0 auto 20px; border-radius: 24px; background: var(--accent-gradient); display: flex; align-items: center; justify-content: center; font-size: 48px; box-shadow: 0 8px 32px rgba(37, 99, 235, 0.3);">
+                        <img src="logo.png" alt="GmOne" style="width: 100%; height: 100%; border-radius: 24px; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.textContent='🧠';">
+                    </div>
+                    <h2 style="margin: 0; font-size: 28px; font-weight: 800; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">GmOne</h2>
+                    <p style="color: var(--accent); margin: 8px 0 0; font-size: 14px; font-weight: 600;">Автономный ИИ • v5.0 Business</p>
+                </div>
+                
+                <div class="card-text">
                     <strong>Разработка:</strong> Tegcompany<br>
                     <strong>Автор:</strong> Артём Юркевич<br><br>
-                    <strong>Возможности:</strong><br>
-                    • Стемминг русского языка<br>
+                    <strong>Почему GmOne?</strong><br>
+                    • 100% автономный — работает без серверов<br>
+                    • Приватный — данные не покидают устройство<br>
+                    • Самообучающийся — становится умнее с каждым разговором<br>
+                    • Настраиваемый — добавляй свои знания<br><br>
+                    <strong>Технологии:</strong><br>
+                    • Стеммер Портера (русский язык)<br>
                     • TF-IDF поиск<br>
-                    • Самообучение и память<br>
-                    • Контекст диалога<br>
-                    • Математика и команды<br>
-                    • Голосовой ввод/озвучка<br>
-                    • 100% автономный ИИ<br><br>
-                    <strong>Start Smart</strong> 🚀
+                    • Hebbian Learning<br>
+                    • Telegram WebApp<br><br>
+                    <strong>StartSmart</strong> 🚀
                 </div>
             </div>
         </div>
     </div>
 
     <div class="input-area">
-        <input type="text" id="userInput" placeholder="Спроси меня о чём угодно..." autocomplete="off" aria-label="Введите сообщение">
-        <button class="btn mic-btn" id="mic-btn" aria-label="Голосовой ввод">🎤</button>
-        <button class="btn send-btn" id="send-btn" aria-label="Отправить сообщение">➤</button>
+        <input type="text" id="userInput" placeholder="Спроси меня о чём угодно..." autocomplete="off">
+        <button class="btn mic-btn" id="mic-btn">🎤</button>
+        <button class="btn send-btn" id="send-btn">➤</button>
     </div>
 
     <div class="nav-bar">
-        <div class="nav-item active" data-tab="chat-screen" role="tab" aria-selected="true">
-            💬 Чат
-        </div>
-        <div class="nav-item" data-tab="about-screen" role="tab" aria-selected="false">
-            ℹ️ О проекте
-        </div>
+        <div class="nav-item active" data-tab="chat-screen">💬<span>Чат</span></div>
+        <div class="nav-item" data-tab="knowledge-screen">📚<span>Знания</span></div>
+        <div class="nav-item" data-tab="premium-screen">⭐<span>Pro</span></div>
+        <div class="nav-item" data-tab="about-screen">ℹ️<span>О нас</span></div>
     </div>
 
     <div class="toast" id="toast"></div>
 
+    <div class="modal-overlay" id="limit-modal">
+        <div class="modal">
+            <div class="modal-icon">⚡</div>
+            <div class="modal-title">Лимит исчерпан</div>
+            <div class="modal-text">
+                Ты использовал все <strong>50 бесплатных сообщений</strong> на сегодня.<br><br>
+                Перейди на <strong style="color: var(--premium);">GmOne Pro</strong> — получи безлимит + загрузку документов + приоритет!
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" id="modal-close">Позже</button>
+                <button class="modal-btn primary" id="modal-upgrade">⭐ Получить Pro</button>
+            </div>
+        </div>
+    </div>
+
     <div class="onboarding-overlay" id="onboarding">
         <div class="onboarding-card">
-            <div class="onboarding-icon">🤖</div>
-            <div class="onboarding-title">Привет! Я GmOne v3.1</div>
+            <div class="onboarding-icon">🚀</div>
+            <div class="onboarding-title">GmOne Business</div>
             <div class="onboarding-text">
-                Теперь я настоящий автономный ИИ!<br><br>
-                💡 <strong>Что нового:</strong><br>
-                • Понимаю русский в любой форме<br>
-                • Запоминаю факты о тебе<br>
-                • Учусь на наших разговорах<br>
-                • 100% работаю локально<br><br>
-                Попробуй сказать: "Меня зовут Артём"
+                <strong>Что нового:</strong><br>
+                🧠 Стеммер Портера для русского<br>
+                📊 TF-IDF поиск<br>
+                💾 Самообучение и память<br>
+                📚 Своя база знаний<br>
+                ⭐ Тарифы Free / Pro / Business<br><br>
+                <strong>Бесплатно:</strong> 50 сообщений/день<br>
+                <strong>Pro (490₽):</strong> безлимит + документы
             </div>
-            <button class="onboarding-btn" id="onboarding-close">Понятно, начнём!</button>
+            <button class="onboarding-btn" id="onboarding-close">Начать использовать</button>
         </div>
     </div>
 
     <script>
-        // ====================== СТЕММЕР ПОРТЕРА ДЛЯ РУССКОГО ======================
+        // ====================== СТЕММЕР ПОРТЕРА ======================
         const RussianStemmer = {
             PERFECTIVE_GROUND: ['ив', 'ивши', 'ившись', 'ыв', 'ывши', 'ывшись'],
             REFLEXIVE: ['ся', 'сь'],
@@ -953,50 +1184,24 @@
             T: ['ь'],
 
             stem(word) {
-                word = word.toLowerCase();
-                
-                // Заменяем ё на е
-                word = word.replace(/ё/g, 'е');
-                
-                let perf, refl, adj, part, verb, noun, deriv;
-                
-                // Step 1: Perfective gerund
-                perf = this.findAndRemove(word, this.PERFECTIVE_GROUND);
-                
-                // Step 2: Reflexive
-                refl = perf ? this.findAndRemove(word, this.REFLEXIVE) : false;
-                
-                // Step 3: Adjectival
-                adj = this.findAndRemove(word, this.ADJECTIVAL);
-                if (adj) {
-                    part = this.findAndRemove(word, this.PARTICIPLE);
+                word = word.toLowerCase().replace(/ё/g, 'е');
+                this.findAndRemove(word, this.PERFECTIVE_GROUND);
+                this.findAndRemove(word, this.REFLEXIVE);
+                const adj = this.findAndRemove(word, this.ADJECTIVAL);
+                if (adj) this.findAndRemove(word, this.PARTICIPLE);
+                else {
+                    const verb = this.findAndRemove(word, this.VERB);
+                    if (!verb) this.findAndRemove(word, this.NOUN);
                 }
-                
-                // Step 4: Verb
-                if (!adj && !part) {
-                    verb = this.findAndRemove(word, this.VERB);
-                    if (!verb) {
-                        noun = this.findAndRemove(word, this.NOUN);
-                    }
-                }
-                
-                // Step 5: Superlative
                 this.findAndRemove(word, this.SUPERLATIVE);
-                
-                // Step 6: Derivational
-                deriv = this.findAndRemove(word, this.DERIVATIONAL);
-                
-                // Step 7: Remove trailing 'ь'
+                this.findAndRemove(word, this.DERIVATIONAL);
                 this.findAndRemove(word, this.T);
-                
                 return word;
             },
 
             findAndRemove(word, endings) {
                 for (let ending of endings) {
-                    if (word.endsWith(ending) && word.length > ending.length + 2) {
-                        return true;
-                    }
+                    if (word.endsWith(ending) && word.length > ending.length + 2) return true;
                 }
                 return false;
             }
@@ -1008,23 +1213,17 @@
                 const toast = document.getElementById('toast');
                 toast.textContent = message;
                 toast.className = `toast ${type} show`;
-                
-                setTimeout(() => {
-                    toast.classList.remove('show');
-                }, duration);
+                setTimeout(() => toast.classList.remove('show'), duration);
             },
 
-            randomChoice(arr) {
-                return arr[Math.floor(Math.random() * arr.length)];
-            },
+            randomChoice(arr) { return arr[Math.floor(Math.random() * arr.length)]; },
 
             formatDate(date) {
-                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-                return date.toLocaleDateString('ru-RU', options);
+                return date.toLocaleDateString('ru-RU', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
             },
 
             formatTime(date) {
-                return date.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+                return date.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: 'minute' });
             },
 
             evaluateMath(expr) {
@@ -1033,13 +1232,83 @@
                     if (!sanitized) return null;
                     const result = Function('"use strict"; return (' + sanitized + ')')();
                     return typeof result === 'number' && isFinite(result) ? result : null;
-                } catch {
-                    return null;
-                }
+                } catch { return null; }
+            },
+
+            isToday(dateStr) {
+                const today = new Date().toDateString();
+                return new Date(dateStr).toDateString() === today;
             }
         };
 
-        // ====================== УЛУЧШЕННАЯ ВЕКТОРНАЯ БАЗА С TF-IDF ======================
+        // ====================== СИСТЕМА ТАРИФОВ ======================
+        const Subscription = {
+            plans: {
+                free: { messagesPerDay: 50, maxKnowledge: 15, canUpload: false, canExportPDF: false },
+                pro: { messagesPerDay: Infinity, maxKnowledge: 500, canUpload: true, canExportPDF: true },
+                business: { messagesPerDay: Infinity, maxKnowledge: Infinity, canUpload: true, canExportPDF: true }
+            },
+
+            current: 'free',
+            dailyUsage: { date: null, count: 0 },
+
+            init() {
+                try {
+                    const saved = localStorage.getItem('gmone_subscription');
+                    if (saved) {
+                        const data = JSON.parse(saved);
+                        this.current = data.current || 'free';
+                        this.dailyUsage = data.dailyUsage || { date: null, count: 0 };
+                    }
+                } catch (e) { console.warn('Subscription load error:', e); }
+
+                if (!Utils.isToday(this.dailyUsage.date)) {
+                    this.dailyUsage = { date: new Date().toISOString(), count: 0 };
+                    this.save();
+                }
+            },
+
+            save() {
+                try {
+                    localStorage.setItem('gmone_subscription', JSON.stringify({
+                        current: this.current,
+                        dailyUsage: this.dailyUsage
+                    }));
+                } catch (e) { console.warn('Subscription save error:', e); }
+            },
+
+            canSendMessage() {
+                const plan = this.plans[this.current];
+                if (plan.messagesPerDay === Infinity) return true;
+                return this.dailyUsage.count < plan.messagesPerDay;
+            },
+
+            useMessage() {
+                if (!Utils.isToday(this.dailyUsage.date)) {
+                    this.dailyUsage = { date: new Date().toISOString(), count: 0 };
+                }
+                this.dailyUsage.count++;
+                this.save();
+            },
+
+            canAddKnowledge() {
+                const plan = this.plans[this.current];
+                return GmOne.db.knowledge.length < plan.maxKnowledge;
+            },
+
+            getRemaining() {
+                const plan = this.plans[this.current];
+                if (plan.messagesPerDay === Infinity) return Infinity;
+                return Math.max(0, plan.messagesPerDay - this.dailyUsage.count);
+            },
+
+            upgrade(plan) {
+                this.current = plan;
+                this.save();
+            }
+        };
+
+        // ====================== ВЕКТОРНАЯ БАЗА С TF-IDF ======================
         class VectorDB {
             constructor() {
                 this.knowledge = [];
@@ -1048,12 +1317,27 @@
                 this.documentCount = 0;
             }
 
-            add(text, metadata = {}) {
+            add(text, metadata = {}, userAdded = false) {
                 const vector = this.createVector(text);
-                this.knowledge.push({ text, vector, metadata, weight: 1.0 });
+                this.knowledge.push({ 
+                    text, vector, metadata, 
+                    weight: 1.0, 
+                    userAdded,
+                    id: Date.now() + Math.random()
+                });
                 this.documentCount++;
                 this.updateIDF();
                 this.cache.clear();
+            }
+
+            remove(id) {
+                const idx = this.knowledge.findIndex(k => k.id === id);
+                if (idx !== -1) {
+                    this.knowledge.splice(idx, 1);
+                    this.documentCount--;
+                    this.updateIDF();
+                    this.cache.clear();
+                }
             }
 
             updateWeight(index, delta) {
@@ -1063,18 +1347,17 @@
             }
 
             createVector(text) {
-                const words = text.toLowerCase().match(/[а-яёa-z]+/g) || [];
+                const words = text.toLowerCase().match(/[а-яёa-z0-9]+/g) || [];
                 const stemmedWords = words.map(w => RussianStemmer.stem(w));
                 const vector = {};
                 const stopwords = new Set(['и', 'в', 'на', 'с', 'по', 'для', 'что', 'как', 'это', 'то', 'а', 'но', 'да', 'не', 'я', 'ты', 'он', 'она', 'они', 'мы', 'вы']);
 
-                stemmedWords.forEach((word, idx) => {
+                stemmedWords.forEach(word => {
                     if (word.length > 2 && !stopwords.has(word)) {
                         vector[word] = (vector[word] || 0) + 1;
                     }
                 });
 
-                // Биграммы
                 for (let i = 0; i < stemmedWords.length - 1; i++) {
                     const bigram = `${stemmedWords[i]}_${stemmedWords[i + 1]}`;
                     if (!stopwords.has(stemmedWords[i]) && !stopwords.has(stemmedWords[i + 1])) {
@@ -1088,12 +1371,10 @@
             updateIDF() {
                 const docFreq = {};
                 this.knowledge.forEach(doc => {
-                    const words = new Set(Object.keys(doc.vector));
-                    words.forEach(word => {
+                    Object.keys(doc.vector).forEach(word => {
                         docFreq[word] = (docFreq[word] || 0) + 1;
                     });
                 });
-
                 this.idf = {};
                 for (let word in docFreq) {
                     this.idf[word] = Math.log((this.documentCount + 1) / (docFreq[word] + 1)) + 1;
@@ -1103,7 +1384,6 @@
             cosineSimilarity(vec1, vec2) {
                 let dot = 0, norm1 = 0, norm2 = 0;
                 const keys = new Set([...Object.keys(vec1), ...Object.keys(vec2)]);
-                
                 for (let key of keys) {
                     const idf = this.idf[key] || 1.0;
                     const v1 = (vec1[key] || 0) * idf;
@@ -1112,22 +1392,18 @@
                     norm1 += v1 * v1;
                     norm2 += v2 * v2;
                 }
-                
                 const denominator = Math.sqrt(norm1) * Math.sqrt(norm2);
                 return denominator === 0 ? 0 : dot / denominator;
             }
 
             search(query, topK = 3) {
                 const cacheKey = `${query}_${topK}`;
-                if (this.cache.has(cacheKey)) {
-                    return this.cache.get(cacheKey);
-                }
+                if (this.cache.has(cacheKey)) return this.cache.get(cacheKey);
 
                 const qVector = this.createVector(query);
                 const results = this.knowledge
                     .map((item, idx) => ({
-                        ...item,
-                        index: idx,
+                        ...item, index: idx,
                         similarity: this.cosineSimilarity(qVector, item.vector) * item.weight
                     }))
                     .sort((a, b) => b.similarity - a.similarity)
@@ -1136,74 +1412,55 @@
                 this.cache.set(cacheKey, results);
                 return results;
             }
+
+            toJSON() {
+                return this.knowledge.map(k => ({ text: k.text, userAdded: k.userAdded, weight: k.weight }));
+            }
+
+            fromJSON(data) {
+                this.knowledge = [];
+                this.documentCount = 0;
+                data.forEach(k => this.add(k.text, {}, k.userAdded));
+                this.knowledge.forEach((k, i) => { if (data[i].weight) k.weight = data[i].weight; });
+            }
         }
 
-        // ====================== РАСПОЗНАВАНИЕ НАМЕРЕНИЙ ======================
+        // ====================== НАМЕРЕНИЯ ======================
         const IntentClassifier = {
             intents: {
                 greeting: {
                     patterns: ['привет', 'здравствуй', 'хай', 'hello', 'добрый день', 'доброе утро', 'добрый вечер'],
-                    responses: [
-                        "Привет! 👋 Рад тебя видеть!",
-                        "Здравствуй! Чем могу помочь?",
-                        "Привет! Как дела?",
-                        "Хей! Что нового?"
-                    ]
+                    responses: ["Привет! 👋 Рад тебя видеть!", "Здравствуй! Чем могу помочь?", "Привет! Как дела?"]
                 },
                 farewell: {
                     patterns: ['пока', 'до свидания', 'прощай', 'bye', 'увидимся'],
-                    responses: [
-                        "До встречи! 👋 Возвращайся!",
-                        "Пока! Был рад пообщаться!",
-                        "До свидания! Хорошего дня!",
-                        "Увидимся! 😊"
-                    ]
+                    responses: ["До встречи! 👋", "Пока! Был рад пообщаться!", "До свидания!"]
                 },
                 thanks: {
                     patterns: ['спасибо', 'благодарю', 'thanks', 'мерси'],
-                    responses: [
-                        "Всегда пожалуйста! 😊",
-                        "Рад помочь!",
-                        "Не за что!",
-                        "Обращайся ещё!"
-                    ]
+                    responses: ["Всегда пожалуйста! 😊", "Рад помочь!", "Не за что!"]
                 },
                 how_are_you: {
-                    patterns: ['как дела', 'как ты', 'как поживаешь', 'что нового'],
-                    responses: [
-                        "Отлично! Постоянно учусь и становлюсь лучше 🚀",
-                        "Хорошо! А у тебя?",
-                        "Супер! Готов помогать!",
-                        "Замечательно! Спасибо, что спрашиваешь!"
-                    ]
+                    patterns: ['как дела', 'как ты', 'как поживаешь'],
+                    responses: ["Отлично! Учусь и становлюсь лучше 🚀", "Хорошо! А у тебя?", "Супер! Готов помогать!"]
                 },
                 name: {
                     patterns: ['кто ты', 'как тебя зовут', 'твоё имя', 'ты кто'],
-                    responses: [
-                        "Я GmOne — автономный ИИ с самообучением 🧠",
-                        "Меня зовут GmOne! Я создан Tegcompany.",
-                        "Я GmOne v3.1 — твой умный ассистент!"
-                    ]
+                    responses: ["Я GmOne — автономный ИИ с самообучением 🧠", "Меня зовут GmOne! Создан Tegcompany."]
                 },
                 capabilities: {
-                    patterns: ['что ты умеешь', 'что можешь', 'твои возможности', 'помощь'],
-                    responses: [
-                        "Я умею многое! 🚀\n\n• Понимать русский в любой форме\n• Запоминать факты о тебе\n• Считать математику\n• Показывать дату и время\n• Рассказывать шутки и факты\n• 100% работаю локально\n\nПопробуй команды: /help, /stats, /joke, /fact"
-                    ]
+                    patterns: ['что ты умеешь', 'что можешь', 'твои возможности'],
+                    responses: ["Я умею многое! 🚀\n\n• Понимать русский в любой форме\n• Запоминать факты\n• Считать математику\n• Команды: /help, /stats, /export\n\nПопробуй /help!"]
                 }
             },
 
             classify(text) {
                 const lower = text.toLowerCase();
-                
                 for (const [intent, data] of Object.entries(this.intents)) {
                     for (const pattern of data.patterns) {
-                        if (lower.includes(pattern)) {
-                            return { intent, confidence: 1.0 };
-                        }
+                        if (lower.includes(pattern)) return { intent, confidence: 1.0 };
                     }
                 }
-                
                 return { intent: null, confidence: 0 };
             }
         };
@@ -1217,18 +1474,13 @@
                 { regex: /я живу в\s+([а-яё]+)/i, type: 'city' },
                 { regex: /мне\s+(\d+)\s+лет/i, type: 'age' },
                 { regex: /мой любимый\s+(.+)/i, type: 'favorite' },
-                { regex: /я люблю\s+(.+)/i, type: 'likes' },
-                { regex: /я не люблю\s+(.+)/i, type: 'dislikes' },
-                { regex: /я работаю\s+(.+)/i, type: 'job' },
-                { regex: /я учусь\s+(.+)/i, type: 'education' }
+                { regex: /я люблю\s+(.+)/i, type: 'likes' }
             ],
 
             extract(text) {
                 for (let pattern of this.patterns) {
                     const match = text.match(pattern.regex);
-                    if (match) {
-                        return { type: pattern.type, value: match[1].trim() };
-                    }
+                    if (match) return { type: pattern.type, value: match[1].trim() };
                 }
                 return null;
             }
@@ -1242,31 +1494,25 @@
             ttsEnabled: true,
             isProcessing: false,
             userProfile: {},
-            stats: {
-                messagesSent: 0,
-                startTime: Date.now()
-            },
+            stats: { messagesSent: 0, startTime: Date.now() },
 
             jokes: [
-                "Почему программисты путают Хэллоуин и Рождество? Потому что Oct 31 = Dec 25 🎃",
+                "Почему программисты путают Хэллоуин и Рождество? Oct 31 = Dec 25 🎃",
                 "— Сколько программистов нужно, чтобы вкрутить лампочку?\n— Ни одного, это аппаратная проблема! 💡",
-                "Жена программиста отправляет его в магазин:\n— Купи батон хлеба. Если будут яйца — возьми десяток.\nПрограммист вернулся с 10 батонами хлеба 🍞",
-                "Два байта встретились. Один спрашивает:\n— Ты не болен?\n— Нет, просто бит не в ту сторону смотрит 🤒",
+                "Жена программиста: купи батон, если будут яйца — возьми десяток. Он вернулся с 10 батонами 🍞",
                 "Почему Java разработчики носят очки? Потому что не C# 👓"
             ],
 
             facts: [
                 "Осьминог имеет три сердца и голубую кровь 🐙",
-                "Мёд никогда не портится. Археологи находили мёд в египетских гробницах возрастом 3000 лет 🍯",
+                "Мёд никогда не портится. В египетских гробницах нашли мёд 3000 лет 🍯",
                 "Бананы на 50% совпадают по ДНК с людьми 🍌",
-                "Самое дликое слово в русском языке — 'превысокомногорассмотрительствующий' 📚",
-                "Сердце кита бьётся всего 8-10 раз в минуту 🐋",
-                "На Венере день длится дольше, чем год 🌍",
-                "Улитка может спать до 3 лет подряд 🐌",
-                "Мозг человека потребляет 20% всей энергии тела 🧠"
+                "Мозг потребляет 20% всей энергии тела 🧠",
+                "На Венере день длится дольше, чем год 🌍"
             ],
 
             init() {
+                Subscription.init();
                 this.loadHistory();
                 this.loadSettings();
                 this.loadUserProfile();
@@ -1277,140 +1523,109 @@
                 try {
                     const saved = localStorage.getItem('gmone_history');
                     if (saved) {
-                        this.history = JSON.parse(saved);
+                        const data = JSON.parse(saved);
+                        this.history = data.history || [];
                         this.contextWindow = this.history.slice(-5);
+                        if (data.db) this.db.fromJSON(data.db);
                     }
                     const stats = localStorage.getItem('gmone_stats');
-                    if (stats) {
-                        this.stats = JSON.parse(stats);
-                    }
-                } catch (e) {
-                    console.warn('Failed to load history:', e);
-                    this.history = [];
-                }
+                    if (stats) this.stats = JSON.parse(stats);
+                } catch (e) { this.history = []; }
             },
 
             saveHistory() {
                 try {
-                    localStorage.setItem('gmone_history', JSON.stringify(this.history.slice(-50)));
+                    localStorage.setItem('gmone_history', JSON.stringify({
+                        history: this.history.slice(-50),
+                        db: this.db.toJSON()
+                    }));
                     localStorage.setItem('gmone_stats', JSON.stringify(this.stats));
-                } catch (e) {
-                    console.warn('Failed to save history:', e);
-                }
+                } catch (e) { console.warn('Save error:', e); }
             },
 
             loadSettings() {
                 try {
                     const tts = localStorage.getItem('gmone_tts');
-                    if (tts !== null) {
-                        this.ttsEnabled = tts === 'true';
-                    }
-                } catch (e) {
-                    console.warn('Failed to load settings:', e);
-                }
+                    if (tts !== null) this.ttsEnabled = tts === 'true';
+                } catch (e) {}
             },
 
             loadUserProfile() {
                 try {
                     const profile = localStorage.getItem('gmone_user_profile');
-                    if (profile) {
-                        this.userProfile = JSON.parse(profile);
-                    }
-                } catch (e) {
-                    console.warn('Failed to load user profile:', e);
-                }
+                    if (profile) this.userProfile = JSON.parse(profile);
+                } catch (e) {}
             },
 
             saveUserProfile() {
-                try {
-                    localStorage.setItem('gmone_user_profile', JSON.stringify(this.userProfile));
-                } catch (e) {
-                    console.warn('Failed to save user profile:', e);
-                }
+                try { localStorage.setItem('gmone_user_profile', JSON.stringify(this.userProfile)); } catch (e) {}
             },
 
             initKnowledge() {
-                const baseKnowledge = [
-                    "Искусственный интеллект — это системы, способные выполнять задачи, требующие человеческого разума.",
-                    "Векторная база данных позволяет искать информацию по смыслу, а не только по ключевым словам.",
-                    "GmOne — это автономный ИИ от Tegcompany с самообучением и памятью.",
-                    "Любовь — это желание счастья другому человеку.",
-                    "Смысл жизни каждый определяет сам. Часто он заключается в росте, любви и помощи другим.",
+                if (this.db.knowledge.length > 0) return;
+                const base = [
+                    "Искусственный интеллект — системы, выполняющие задачи, требующие человеческого разума.",
+                    "Векторная база данных ищет информацию по смыслу, а не по ключевым словам.",
+                    "GmOne — автономный ИИ от Tegcompany с самообучением и памятью.",
+                    "Любовь — желание счастья другому человеку.",
+                    "Смысл жизни каждый определяет сам. Часто он в росте, любви и помощи другим.",
                     "Программирование учит думать логически и превращать идеи в реальность.",
                     "Минск — столица Беларуси, красивый и зелёный город.",
-                    "Tegcompany — компания, занимающаяся разработкой современных цифровых решений.",
-                    "Python — один из самых популярных языков программирования для ИИ и машинного обучения.",
-                    "JavaScript используется для создания интерактивных веб-приложений.",
-                    "HTML и CSS — основа веб-разработки, определяют структуру и стиль страниц.",
+                    "Tegcompany — компания, разрабатывающая современные цифровые решения.",
+                    "Python — популярный язык для ИИ и машинного обучения.",
+                    "JavaScript используется для интерактивных веб-приложений.",
                     "Нейронные сети вдохновлены работой человеческого мозга.",
-                    "Машинное обучение позволяет компьютерам учиться на данных.",
-                    "Алгоритм — это последовательность шагов для решения задачи.",
-                    "База данных — это организованное хранилище информации."
+                    "Машинное обучение позволяет компьютерам учиться на данных."
                 ];
-                baseKnowledge.forEach(text => this.db.add(text));
+                base.forEach(text => this.db.add(text));
+                this.saveHistory();
             },
 
             async think(input) {
-                if (this.isProcessing) {
-                    return "Подожди, я ещё обрабатываю предыдущий вопрос...";
+                if (this.isProcessing) return "Подожди, обрабатываю предыдущий вопрос...";
+
+                if (!Subscription.canSendMessage()) {
+                    return null; // Сигнал UI показать модалку
                 }
 
                 this.isProcessing = true;
-                this.history.push({ role: "user", content: input });
+                Subscription.useMessage();
                 this.stats.messagesSent++;
+                GmOneUI.updateUsageCounter();
+
+                this.history.push({ role: "user", content: input });
                 this.contextWindow.push({ role: "user", content: input });
-                if (this.contextWindow.length > 5) {
-                    this.contextWindow.shift();
-                }
+                if (this.contextWindow.length > 5) this.contextWindow.shift();
 
                 try {
                     let response;
 
-                    // Проверка команд
                     if (input.startsWith('/')) {
                         response = this.handleCommand(input);
-                    }
-                    // Извлечение фактов о пользователе
-                    else {
+                    } else {
                         const fact = FactExtractor.extract(input);
                         if (fact) {
                             response = this.handleFactExtraction(fact);
-                        }
-                        // Проверка математики
-                        else if (/^[\d+\-*/().\s]+$/.test(input)) {
+                        } else if (/^[\d+\-*/().\s]+$/.test(input)) {
                             response = this.handleMath(input);
-                        }
-                        // Проверка даты/времени
-                        else if (/(дата|время|час|который час|какой день|сегодня)/.test(input.toLowerCase())) {
+                        } else if (/(дата|время|час|который час|какой день|сегодня)/.test(input.toLowerCase())) {
                             response = this.handleDateTime(input);
-                        }
-                        // Распознавание намерений
-                        else {
+                        } else {
                             const intent = IntentClassifier.classify(input);
                             if (intent.confidence > 0) {
                                 response = Utils.randomChoice(IntentClassifier.intents[intent.intent].responses);
-                            }
-                            // Поиск в базе знаний
-                            else {
+                            } else {
                                 const results = this.db.search(input, 3);
                                 const best = results[0];
 
                                 if (best && best.similarity > 0.15) {
                                     response = best.text;
-                                    // Самообучение: увеличиваем вес успешного ответа
                                     this.db.updateWeight(best.index, 0.05);
-                                }
-                                // Википедия
-                                else if (/(кто такой|кто такая|что такое|расскажи про|инфа о)/.test(input.toLowerCase())) {
+                                } else if (/(кто такой|кто такая|что такое|расскажи про)/.test(input.toLowerCase())) {
                                     response = await this.fetchWikipedia(input);
-                                }
-                                // Умный ответ с контекстом
-                                else {
+                                } else {
                                     response = this.generateSmartResponse(input);
-                                    // Самообучение: уменьшаем вес неудачного ответа
-                                    if (best) {
-                                        this.db.updateWeight(best.index, -0.02);
-                                    }
+                                    if (best) this.db.updateWeight(best.index, -0.02);
                                 }
                             }
                         }
@@ -1418,14 +1633,12 @@
 
                     this.history.push({ role: "bot", content: response });
                     this.contextWindow.push({ role: "bot", content: response });
-                    if (this.contextWindow.length > 10) {
-                        this.contextWindow.shift();
-                    }
+                    if (this.contextWindow.length > 10) this.contextWindow.shift();
                     this.saveHistory();
                     return response;
                 } catch (error) {
-                    console.error('Error in think:', error);
-                    return "Произошла ошибка при обработке запроса. Попробуй ещё раз.";
+                    console.error('Think error:', error);
+                    return "Произошла ошибка. Попробуй ещё раз.";
                 } finally {
                     this.isProcessing = false;
                 }
@@ -1434,121 +1647,113 @@
             handleFactExtraction(fact) {
                 this.userProfile[fact.type] = fact.value;
                 this.saveUserProfile();
-
                 const responses = {
-                    name: `Приятно познакомиться, ${fact.value}! Я запомню твоё имя 😊`,
-                    city: `Отлично! Ты живёшь в ${fact.value}. Запомнил!`,
-                    age: `Понял, тебе ${fact.value} лет. Записал!`,
-                    favorite: `Круто! ${fact.value} — твой любимый. Запомню!`,
-                    likes: `Понял, тебе нравится ${fact.value}. Записал!`,
-                    dislikes: `Запомню, что тебе не нравится ${fact.value}.`,
-                    job: `Интересно! Ты работаешь ${fact.value}. Записал!`,
-                    education: `Отлично! Ты учишься ${fact.value}. Запомнил!`
+                    name: `Приятно познакомиться, ${fact.value}! Запомнил 😊`,
+                    city: `Отлично! Ты живёшь в ${fact.value}. Записал!`,
+                    age: `Понял, тебе ${fact.value} лет. Запомнил!`,
+                    favorite: `Круто! ${fact.value} — твой любимый. Записал!`,
+                    likes: `Понял, тебе нравится ${fact.value}. Запомнил!`
                 };
-
                 return responses[fact.type] || "Запомнил!";
             },
 
             handleCommand(cmd) {
                 const command = cmd.toLowerCase().split(' ')[0];
-                
+                const planName = Subscription.current.charAt(0).toUpperCase() + Subscription.current.slice(1);
+
                 switch (command) {
                     case '/help':
-                        return "📚 **Доступные команды:**\n\n• /help — показать помощь\n• /stats — статистика\n• /clear — очистить чат\n• /joke — случайная шутка\n• /fact — интересный факт\n• /time — текущее время\n• /date — текущая дата\n• /profile — твой профиль\n\nИли просто говори со мной!";
+                        return `📚 **Команды GmOne:**\n\n• /help — помощь\n• /stats — статистика\n• /clear — очистить чат\n• /joke — шутка\n• /fact — факт\n• /time — время\n• /date — дата\n• /profile — твой профиль\n• /export — экспорт чата\n• /plan — текущий тариф\n\nТариф: **${planName}**`;
                     
                     case '/stats':
                         const uptime = Math.floor((Date.now() - this.stats.startTime) / 1000);
                         const hours = Math.floor(uptime / 3600);
                         const minutes = Math.floor((uptime % 3600) / 60);
-                        return `📊 **Статистика:**\n\n• Сообщений: ${this.stats.messagesSent}\n• Время работы: ${hours}ч ${minutes}мин\n• Версия: 4.0\n• Знаний в базе: ${this.db.knowledge.length}`;
+                        return `📊 **Статистика:**\n\n• Сообщений: ${this.stats.messagesSent}\n• Время работы: ${hours}ч ${minutes}мин\n• Тариф: ${planName}\n• Знаний в базе: ${this.db.knowledge.length}\n• Осталось сегодня: ${Subscription.getRemaining() === Infinity ? '∞' : Subscription.getRemaining()}`;
                     
                     case '/clear':
                         setTimeout(() => GmOneUI.clearChat(), 100);
                         return "🧹 Очищаю чат...";
                     
-                    case '/joke':
-                        return Utils.randomChoice(this.jokes);
-                    
-                    case '/fact':
-                        return Utils.randomChoice(this.facts);
-                    
-                    case '/time':
-                        return `🕐 Сейчас **${Utils.formatTime(new Date())}**`;
-                    
-                    case '/date':
-                        return `📅 Сегодня **${Utils.formatDate(new Date())}**`;
+                    case '/joke': return Utils.randomChoice(this.jokes);
+                    case '/fact': return Utils.randomChoice(this.facts);
+                    case '/time': return `🕐 Сейчас **${Utils.formatTime(new Date())}**`;
+                    case '/date': return `📅 Сегодня **${Utils.formatDate(new Date())}**`;
 
                     case '/profile':
                         if (Object.keys(this.userProfile).length === 0) {
-                            return "👤 Профиль пуст. Расскажи мне о себе!\n\nНапример:\n• Меня зовут Артём\n• Я из Минска\n• Мне 25 лет\n• Я люблю программирование";
+                            return "👤 Профиль пуст. Расскажи о себе:\n• Меня зовут ...\n• Я из ...\n• Мне ... лет";
                         }
                         let profileText = "👤 **Твой профиль:**\n\n";
                         for (let [key, value] of Object.entries(this.userProfile)) {
                             profileText += `• ${key}: ${value}\n`;
                         }
+                        profileText += `\n💎 Тариф: **${planName}**`;
                         return profileText;
-                    
+
+                    case '/export':
+                        return this.exportChat();
+
+                    case '/plan':
+                        return `💎 **Твой тариф:** ${planName}\n\n${Subscription.current === 'free' ? '⚡ 50 сообщений/день\n📚 15 фактов в базе\n\n⭐ Перейди на Pro для безлимита!' : '✅ Безлимитные сообщения\n✅ Расширенная база знаний'}`;
+
                     default:
-                        return "Неизвестная команда. Напиши /help для списка команд.";
+                        return "Неизвестная команда. Напиши /help";
                 }
+            },
+
+            exportChat() {
+                if (this.history.length === 0) return "Чат пуст — нечего экспортировать.";
+                
+                let text = `GmOne Chat Export\nДата: ${new Date().toLocaleString('ru-RU')}\nТариф: ${Subscription.current}\n\n`;
+                this.history.forEach(m => {
+                    text += `[${m.role === 'user' ? 'ТЫ' : 'GmOne'}]: ${m.content}\n\n`;
+                });
+
+                const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `gmone-chat-${Date.now()}.txt`;
+                a.click();
+                URL.revokeObjectURL(url);
+
+                return "📥 Чат экспортирован в TXT!";
             },
 
             handleMath(expr) {
                 const result = Utils.evaluateMath(expr);
-                if (result !== null) {
-                    return `🧮 **Результат:** ${expr} = **${result}**`;
-                }
-                return "Не могу вычислить это выражение. Проверь формат.";
+                return result !== null ? `🧮 **Результат:** ${expr} = **${result}**` : "Не могу вычислить. Проверь формат.";
             },
 
             handleDateTime(input) {
                 const lower = input.toLowerCase();
                 const now = new Date();
-                
-                if (/(время|час|который час)/.test(lower)) {
-                    return `🕐 Сейчас **${Utils.formatTime(now)}**`;
-                }
-                if (/(дата|какой день|сегодня)/.test(lower)) {
-                    return `📅 Сегодня **${Utils.formatDate(now)}**`;
-                }
+                if (/(время|час)/.test(lower)) return `🕐 Сейчас **${Utils.formatTime(now)}**`;
+                if (/(дата|день|сегодня)/.test(lower)) return `📅 Сегодня **${Utils.formatDate(now)}**`;
                 return `📅 ${Utils.formatDate(now)}\n🕐 ${Utils.formatTime(now)}`;
             },
 
             generateSmartResponse(input) {
                 const userName = this.userProfile.name ? `, ${this.userProfile.name}` : '';
-                
-                const responses = [
-                    `Интересный вопрос${userName}! Я поискал в своей базе знаний, но не нашёл точного ответа. Можешь уточнить?`,
-                    `Хм, дай подумать... Пока не могу дать точный ответ, но давай разберёмся вместе!`,
-                    `Хороший вопрос! В моей базе нет точной информации. Попробуй спросить "что такое..." или "кто такой..."`
-                ];
-                
-                return Utils.randomChoice(responses);
+                return Utils.randomChoice([
+                    `Интересный вопрос${userName}! В базе нет точного ответа. Уточни?`,
+                    `Хм, пока не могу ответить точно. Давай разберёмся вместе!`,
+                    `Хороший вопрос! Попробуй спросить "что такое..." или добавь ответ в базу знаний 📚`
+                ]);
             },
 
             async fetchWikipedia(text) {
                 try {
                     const match = text.match(/(?:кто такой|кто такая|что такое|расскажи про)\s+(.+?)(?:\?|$)/i);
                     const q = match ? match[1].trim() : text;
-                    
-                    if (!navigator.onLine) {
-                        throw new Error('No internet connection');
-                    }
-                    
+                    if (!navigator.onLine) throw new Error('No internet');
                     const res = await fetch(`https://ru.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(q)}`);
-                    
-                    if (!res.ok) {
-                        return "Не нашёл точной информации в Википедии.";
-                    }
-                    
+                    if (!res.ok) return "Не нашёл информации в Википедии.";
                     const data = await res.json();
-                    return data.extract ? `**${data.title}**\n\n${data.extract.substring(0, 450)}...` : "Не нашёл точной информации.";
+                    return data.extract ? `**${data.title}**\n\n${data.extract.substring(0, 450)}...` : "Не нашёл информации.";
                 } catch (error) {
-                    console.error('Wikipedia error:', error);
-                    if (error.message === 'No internet connection') {
-                        return "Нет подключения к интернету. Проверь соединение.";
-                    }
-                    return "Не удалось подключиться к Википедии.";
+                    return error.message === 'No internet' ? "Нет подключения к интернету." : "Не удалось подключиться к Википедии.";
                 }
             }
         };
@@ -1557,26 +1762,24 @@
         const GmOneUI = {
             chat: null,
             input: null,
-            sendBtn: null,
-            debounceTimer: null,
             typingSpeed: 30,
 
             init() {
                 this.chat = document.getElementById('chat');
                 this.input = document.getElementById('userInput');
-                this.sendBtn = document.getElementById('send-btn');
                 
                 GmOne.init();
                 this.renderHistory();
                 this.setupListeners();
                 this.updateTTSButton();
                 this.updateThemeButton();
+                this.updateUsageCounter();
+                this.renderKnowledgeList();
                 this.checkOnboarding();
             },
 
             setupListeners() {
-                this.sendBtn.onclick = () => this.send();
-                
+                document.getElementById('send-btn').onclick = () => this.send();
                 this.input.onkeypress = e => {
                     if (e.key === 'Enter' && !e.shiftKey) {
                         e.preventDefault();
@@ -1593,34 +1796,60 @@
                 document.getElementById('clear-btn').onclick = () => this.clearChat();
                 document.getElementById('theme-toggle').onclick = () => this.toggleTheme();
                 document.getElementById('onboarding-close').onclick = () => this.closeOnboarding();
+                document.getElementById('premium-btn').onclick = () => this.switchTabByName('premium-screen');
+                
+                document.getElementById('modal-close').onclick = () => {
+                    document.getElementById('limit-modal').classList.remove('show');
+                };
+                document.getElementById('modal-upgrade').onclick = () => {
+                    document.getElementById('limit-modal').classList.remove('show');
+                    this.switchTabByName('premium-screen');
+                };
+
+                // Knowledge page
+                document.getElementById('add-knowledge-btn').onclick = () => this.addKnowledge();
+                document.getElementById('new-knowledge').onkeypress = e => {
+                    if (e.key === 'Enter') this.addKnowledge();
+                };
+                document.getElementById('upload-zone').onclick = () => this.handleUpload();
+
+                // Upgrade buttons
+                document.querySelectorAll('.upgrade-btn').forEach(btn => {
+                    btn.onclick = () => this.handleUpgrade(btn.dataset.plan);
+                });
             },
 
             async send() {
                 const text = this.input.value.trim();
                 if (!text || GmOne.isProcessing) return;
 
-                clearTimeout(this.debounceTimer);
-                this.debounceTimer = setTimeout(async () => {
-                    this.input.value = '';
-                    this.appendMessage(text, 'user');
+                if (!Subscription.canSendMessage()) {
+                    document.getElementById('limit-modal').classList.add('show');
+                    return;
+                }
 
-                    const thinking = this.showThinking();
-                    const response = await GmOne.think(text);
-                    thinking.remove();
+                this.input.value = '';
+                this.appendMessage(text, 'user');
 
-                    await this.appendMessageWithTyping(response, 'bot');
-                    this.addSuggestions(response);
-                    this.speak(response);
-                }, 100);
+                const thinking = this.showThinking();
+                const response = await GmOne.think(text);
+                thinking.remove();
+
+                if (response === null) {
+                    document.getElementById('limit-modal').classList.add('show');
+                    return;
+                }
+
+                await this.appendMessageWithTyping(response, 'bot');
+                this.addSuggestions(response);
+                this.speak(response);
             },
 
             async appendMessageWithTyping(text, role) {
                 const wrap = document.createElement('div');
                 wrap.className = `msg-wrap ${role}`;
-                const isBot = role === 'bot';
-                
-                const avatar = isBot 
-                    ? `<div class="avatar"><img src="logo.png" alt="GmOne" onerror="this.style.display='none'; this.parentElement.textContent='🧠';" loading="lazy"></div>`
+                const avatar = role === 'bot'
+                    ? `<div class="avatar"><img src="logo.png" onerror="this.style.display='none'; this.parentElement.textContent='🧠';"></div>`
                     : `<div class="avatar" style="background: linear-gradient(135deg, #64748b 0%, #475569 100%);">👤</div>`;
                 
                 wrap.innerHTML = `${avatar}<div class="msg ${role}"><span class="msg-content"></span><span class="typing-cursor"></span></div>`;
@@ -1628,74 +1857,61 @@
                 
                 const contentEl = wrap.querySelector('.msg-content');
                 const cursorEl = wrap.querySelector('.typing-cursor');
-                
                 const words = text.split(' ');
                 let currentText = '';
                 
                 for (let i = 0; i < words.length; i++) {
                     currentText += (i > 0 ? ' ' : '') + words[i];
                     contentEl.innerHTML = marked.parse(currentText);
-                    
                     requestAnimationFrame(() => {
                         this.chat.scrollTo({ top: this.chat.scrollHeight, behavior: 'smooth' });
                     });
-                    
-                    await new Promise(resolve => setTimeout(resolve, this.typingSpeed));
+                    await new Promise(r => setTimeout(r, this.typingSpeed));
                 }
-                
                 cursorEl.remove();
             },
 
             addSuggestions(response) {
                 const suggestions = [];
-                
                 if (response.includes('команды') || response.includes('/help')) {
-                    suggestions.push('/joke', '/fact', '/stats', '/profile');
-                } else if (response.includes('математик') || response.includes('вычисл')) {
-                    suggestions.push('2+2', '100*5', '1000/8');
+                    suggestions.push('/joke', '/fact', '/stats', '/export');
                 } else {
-                    const randomSuggestions = [
-                        'Расскажи шутку',
-                        'Интересный факт',
-                        'Что ты умеешь?',
-                        'Который час?'
-                    ];
-                    suggestions.push(...randomSuggestions.slice(0, 3));
+                    suggestions.push('Расскажи шутку', 'Интересный факт', 'Что ты умеешь?');
                 }
                 
-                if (suggestions.length > 0) {
-                    const suggestionsDiv = document.createElement('div');
-                    suggestionsDiv.className = 'suggestions';
-                    suggestions.forEach(text => {
-                        const btn = document.createElement('button');
-                        btn.className = 'suggestion-btn';
-                        btn.textContent = text;
-                        btn.onclick = () => {
-                            this.input.value = text;
-                            this.send();
-                        };
-                        suggestionsDiv.appendChild(btn);
-                    });
-                    
-                    const lastMsg = this.chat.lastElementChild;
-                    if (lastMsg) {
-                        lastMsg.querySelector('.msg').appendChild(suggestionsDiv);
-                    }
+                if (Subscription.current === 'free') {
+                    suggestions.push({ text: '⭐ Получить Pro', premium: true, action: () => this.switchTabByName('premium-screen') });
                 }
+                
+                const suggestionsDiv = document.createElement('div');
+                suggestionsDiv.className = 'suggestions';
+                suggestions.forEach(s => {
+                    const btn = document.createElement('button');
+                    const isPremium = typeof s === 'object';
+                    btn.className = `suggestion-btn${isPremium && s.premium ? ' premium' : ''}`;
+                    btn.textContent = isPremium ? s.text : s;
+                    btn.onclick = () => {
+                        if (isPremium && s.action) s.action();
+                        else {
+                            this.input.value = typeof s === 'object' ? s.text : s;
+                            this.send();
+                        }
+                    };
+                    suggestionsDiv.appendChild(btn);
+                });
+                
+                const lastMsg = this.chat.lastElementChild;
+                if (lastMsg) lastMsg.querySelector('.msg').appendChild(suggestionsDiv);
             },
 
             appendMessage(text, role) {
                 const wrap = document.createElement('div');
                 wrap.className = `msg-wrap ${role}`;
-                const isBot = role === 'bot';
-                
-                const avatar = isBot 
-                    ? `<div class="avatar"><img src="logo.png" alt="GmOne" onerror="this.style.display='none'; this.parentElement.textContent='🧠';" loading="lazy"></div>`
+                const avatar = role === 'bot'
+                    ? `<div class="avatar"><img src="logo.png" onerror="this.style.display='none'; this.parentElement.textContent='🧠';"></div>`
                     : `<div class="avatar" style="background: linear-gradient(135deg, #64748b 0%, #475569 100%);">👤</div>`;
-                
                 wrap.innerHTML = `${avatar}<div class="msg ${role}">${marked.parse(text)}</div>`;
                 this.chat.appendChild(wrap);
-                
                 requestAnimationFrame(() => {
                     this.chat.scrollTo({ top: this.chat.scrollHeight, behavior: 'smooth' });
                 });
@@ -1705,22 +1921,13 @@
                 const wrap = document.createElement('div');
                 wrap.className = 'msg-wrap';
                 wrap.innerHTML = `
-                    <div class="avatar"><img src="logo.png" alt="GmOne" onerror="this.style.display='none'; this.parentElement.textContent='🧠';" loading="lazy"></div>
-                    <div class="msg bot thinking">
-                        🧠 Думаю
-                        <div class="thinking-dots">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </div>
-                    </div>
+                    <div class="avatar"><img src="logo.png" onerror="this.style.display='none'; this.parentElement.textContent='🧠';"></div>
+                    <div class="msg bot thinking">🧠 Думаю<div class="thinking-dots"><span></span><span></span><span></span></div></div>
                 `;
                 this.chat.appendChild(wrap);
-                
                 requestAnimationFrame(() => {
                     this.chat.scrollTo({ top: this.chat.scrollHeight, behavior: 'smooth' });
                 });
-                
                 return wrap;
             },
 
@@ -1728,8 +1935,8 @@
                 this.chat.innerHTML = '';
                 if (GmOne.history.length === 0) {
                     setTimeout(async () => {
-                        await this.appendMessageWithTyping("Привет! 👋 Я GmOne v3.1 — автономный ИИ с самообучением!\n\nЯ теперь:\n• Понимаю русский в любой форме\n• Запоминаю факты о тебе\n• Учусь на наших разговорах\n\nПопробуй сказать: \"Меня зовут Артём\"", "bot");
-                        this.addSuggestions("команды");
+                        await this.appendMessageWithTyping("Привет! 👋 Я GmOne v5.0 — автономный ИИ с самообучением.\n\nЯ понимаю русский в любой форме, запоминаю факты о тебе и учусь на разговорах.\n\n💎 Тариф: **Free** (50 сообщ./день)\n⭐ Перейди на Pro для безлимита!\n\nПопробуй: «Меня зовут Артём»", "bot");
+                        this.addSuggestions("приветствие");
                     }, 400);
                 } else {
                     GmOne.history.forEach(m => this.appendMessage(m.content, m.role));
@@ -1738,156 +1945,214 @@
 
             switchTab(el) {
                 document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-                document.querySelectorAll('.nav-item').forEach(i => {
-                    i.classList.remove('active');
-                    i.setAttribute('aria-selected', 'false');
-                });
-                
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
                 document.getElementById(el.dataset.tab).classList.add('active');
                 el.classList.add('active');
-                el.setAttribute('aria-selected', 'true');
+                const screen = document.getElementById(el.dataset.tab);
+                if (screen.scrollTop !== undefined) screen.scrollTop = 0;
+            },
+
+            switchTabByName(tabName) {
+                document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                document.querySelectorAll('.nav-item').forEach(i => {
+                    i.classList.remove('active');
+                    if (i.dataset.tab === tabName) i.classList.add('active');
+                });
+                document.getElementById(tabName).classList.add('active');
+                document.getElementById(tabName).scrollTop = 0;
+            },
+
+            updateUsageCounter() {
+                const counter = document.getElementById('usage-counter');
+                const text = document.getElementById('usage-text');
+                const remaining = Subscription.getRemaining();
                 
-                if (el.dataset.tab === 'about-screen') {
-                    document.getElementById('about-screen').scrollTop = 0;
+                if (remaining === Infinity) {
+                    text.textContent = '∞ Безлимит ⭐';
+                    counter.className = 'usage-counter';
+                } else {
+                    text.textContent = `${Subscription.dailyUsage.count} / ${Subscription.plans[Subscription.current].messagesPerDay} сообщений`;
+                    if (remaining <= 10) counter.className = 'usage-counter danger';
+                    else if (remaining <= 25) counter.className = 'usage-counter warning';
+                    else counter.className = 'usage-counter';
                 }
+            },
+
+            renderKnowledgeList() {
+                const list = document.getElementById('knowledge-list');
+                list.innerHTML = '';
+                const max = Subscription.plans[Subscription.current].maxKnowledge;
+                
+                GmOne.db.knowledge.forEach((k, idx) => {
+                    const item = document.createElement('div');
+                    item.className = 'knowledge-item';
+                    item.innerHTML = `
+                        <div class="knowledge-item-text">${k.userAdded ? '📌 ' : ''}${k.text}</div>
+                        <div class="knowledge-item-weight">×${k.weight.toFixed(2)}</div>
+                        ${k.userAdded ? `<button class="delete-btn" data-id="${k.id}">🗑</button>` : ''}
+                    `;
+                    list.appendChild(item);
+                });
+
+                list.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.onclick = () => {
+                        GmOne.db.remove(parseFloat(btn.dataset.id));
+                        GmOne.saveHistory();
+                        this.renderKnowledgeList();
+                        Utils.showToast('Факт удалён', 'success');
+                    };
+                });
+
+                const info = document.createElement('div');
+                info.style.cssText = 'text-align: center; font-size: 12px; color: var(--text-secondary); margin-top: 12px;';
+                info.textContent = `${GmOne.db.knowledge.length} / ${max === Infinity ? '∞' : max} фактов`;
+                list.appendChild(info);
+            },
+
+            addKnowledge() {
+                const input = document.getElementById('new-knowledge');
+                const text = input.value.trim();
+                if (!text) return;
+
+                if (!Subscription.canAddKnowledge()) {
+                    Utils.showToast(`Лимит ${Subscription.plans[Subscription.current].maxKnowledge} фактов. Перейди на Pro!`, 'premium');
+                    return;
+                }
+
+                GmOne.db.add(text, {}, true);
+                GmOne.saveHistory();
+                input.value = '';
+                this.renderKnowledgeList();
+                Utils.showToast('Факт добавлен в базу знаний ✓', 'success');
+            },
+
+            handleUpload() {
+                if (!Subscription.plans[Subscription.current].canUpload) {
+                    Utils.showToast('📄 Загрузка документов — функция Pro', 'premium');
+                    setTimeout(() => this.switchTabByName('premium-screen'), 1500);
+                    return;
+                }
+
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.txt,.pdf';
+                input.onchange = e => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    
+                    const reader = new FileReader();
+                    reader.onload = event => {
+                        const text = event.target.result;
+                        const lines = text.split('\n').filter(l => l.trim().length > 20);
+                        let added = 0;
+                        lines.slice(0, 50).forEach(line => {
+                            if (Subscription.canAddKnowledge()) {
+                                GmOne.db.add(line.trim(), {}, true);
+                                added++;
+                            }
+                        });
+                        GmOne.saveHistory();
+                        this.renderKnowledgeList();
+                        Utils.showToast(`Добавлено ${added} фактов из ${file.name}`, 'success');
+                    };
+                    reader.readAsText(file);
+                };
+                input.click();
+            },
+
+            handleUpgrade(plan) {
+                if (plan === 'business') {
+                    Utils.showToast('📧 Напиши на business@tegcompany.com', 'premium', 4000);
+                    return;
+                }
+                // В реальном проекте здесь интеграция с платёжной системой (ЮKassa, Stripe, Telegram Payments)
+                Subscription.upgrade(plan);
+                Utils.showToast(`⭐ Добро пожаловать в ${plan.toUpperCase()}!`, 'premium', 4000);
+                this.updateUsageCounter();
+                this.renderKnowledgeList();
+                setTimeout(() => this.switchTabByName('chat-screen'), 1500);
             },
 
             toggleTTS() {
                 GmOne.ttsEnabled = !GmOne.ttsEnabled;
-                try {
-                    localStorage.setItem('gmone_tts', GmOne.ttsEnabled);
-                } catch (e) {
-                    console.warn('Failed to save TTS setting:', e);
-                }
+                try { localStorage.setItem('gmone_tts', GmOne.ttsEnabled); } catch (e) {}
                 this.updateTTSButton();
-                Utils.showToast(GmOne.ttsEnabled ? 'Озвучка включена 🔊' : 'Озвучка выключена 🔇', 'success');
+                Utils.showToast(GmOne.ttsEnabled ? 'Озвучка 🔊' : 'Без звука 🔇', 'success');
             },
 
             updateTTSButton() {
                 const btn = document.getElementById('tts-btn');
                 btn.textContent = GmOne.ttsEnabled ? '🔊' : '🔇';
-                btn.setAttribute('aria-label', GmOne.ttsEnabled ? 'Выключить озвучку' : 'Включить озвучку');
             },
 
             toggleTheme() {
                 const html = document.documentElement;
-                const currentTheme = html.getAttribute('data-theme');
-                const toggleBtn = document.getElementById('theme-toggle');
-                
+                const current = html.getAttribute('data-theme');
+                const btn = document.getElementById('theme-toggle');
                 let newTheme;
-                if (currentTheme === 'dark') {
-                    newTheme = 'light';
-                    toggleBtn.querySelector('.icon').textContent = '🌙';
-                } else if (currentTheme === 'light') {
-                    newTheme = 'dark';
-                    toggleBtn.querySelector('.icon').textContent = '☀️';
-                } else {
+                if (current === 'dark') { newTheme = 'light'; btn.querySelector('.icon').textContent = '🌙'; }
+                else if (current === 'light') { newTheme = 'dark'; btn.querySelector('.icon').textContent = '☀️'; }
+                else {
                     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
                     newTheme = prefersDark ? 'light' : 'dark';
-                    toggleBtn.querySelector('.icon').textContent = newTheme === 'dark' ? '☀️' : '🌙';
+                    btn.querySelector('.icon').textContent = newTheme === 'dark' ? '☀️' : '🌙';
                 }
-                
                 html.setAttribute('data-theme', newTheme);
-                
-                try {
-                    localStorage.setItem('gmone_theme', newTheme);
-                } catch (e) {
-                    console.warn('Failed to save theme:', e);
-                }
-                
-                Utils.showToast(`Тема: ${newTheme === 'dark' ? 'тёмная 🌙' : 'светлая ☀️'}`, 'success');
+                try { localStorage.setItem('gmone_theme', newTheme); } catch (e) {}
             },
 
             updateThemeButton() {
-                const savedTheme = localStorage.getItem('gmone_theme');
-                const toggleBtn = document.getElementById('theme-toggle');
-                
-                if (savedTheme) {
-                    document.documentElement.setAttribute('data-theme', savedTheme);
-                    toggleBtn.querySelector('.icon').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
-                } else {
-                    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                    toggleBtn.querySelector('.icon').textContent = prefersDark ? '☀️' : '🌙';
+                const saved = localStorage.getItem('gmone_theme');
+                const btn = document.getElementById('theme-toggle');
+                if (saved) {
+                    document.documentElement.setAttribute('data-theme', saved);
+                    btn.querySelector('.icon').textContent = saved === 'dark' ? '☀️' : '🌙';
                 }
             },
 
             checkOnboarding() {
-                const hasVisited = localStorage.getItem('gmone_visited_v4');
-                if (!hasVisited) {
+                if (!localStorage.getItem('gmone_visited_v5')) {
                     document.getElementById('onboarding').classList.add('show');
                 }
             },
 
             closeOnboarding() {
                 document.getElementById('onboarding').classList.remove('show');
-                try {
-                    localStorage.setItem('gmone_visited_v4', 'true');
-                } catch (e) {
-                    console.warn('Failed to save onboarding state:', e);
-                }
+                try { localStorage.setItem('gmone_visited_v5', 'true'); } catch (e) {}
             },
 
             speak(text) {
                 if (!GmOne.ttsEnabled || !window.speechSynthesis) return;
-                
                 try {
                     window.speechSynthesis.cancel();
-                    const cleanText = text.replace(/\*\*.*?\*\*/g, '').replace(/_.*?_/g, '').replace(/[^\w\sа-яА-Я.,!?-]/g, '');
-                    const u = new SpeechSynthesisUtterance(cleanText);
+                    const clean = text.replace(/\*\*.*?\*\*/g, '').replace(/_.*?_/g, '');
+                    const u = new SpeechSynthesisUtterance(clean);
                     u.lang = 'ru-RU';
-                    u.rate = 1.0;
-                    u.pitch = 1.0;
                     window.speechSynthesis.speak(u);
-                } catch (e) {
-                    console.warn('TTS error:', e);
-                }
+                } catch (e) {}
             },
 
             startVoice() {
                 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-                if (!SR) {
-                    Utils.showToast("Голосовой ввод не поддерживается", 'error');
-                    return;
-                }
-
+                if (!SR) return Utils.showToast("Голосовой ввод не поддерживается", 'error');
                 const rec = new SR();
                 rec.lang = 'ru-RU';
-                rec.continuous = false;
-                rec.interimResults = false;
-
                 rec.onresult = e => {
-                    const transcript = e.results[0][0].transcript;
-                    this.input.value = transcript;
+                    this.input.value = e.results[0][0].transcript;
                     this.send();
                 };
-
-                rec.onerror = e => {
-                    console.error('Speech recognition error:', e);
-                    Utils.showToast("Ошибка распознавания речи", 'error');
-                };
-
-                try {
-                    rec.start();
-                    Utils.showToast("Говорите...", 'success', 2000);
-                } catch (e) {
-                    console.error('Failed to start recognition:', e);
-                    Utils.showToast("Не удалось запустить распознавание", 'error');
-                }
+                rec.onerror = () => Utils.showToast("Ошибка распознавания", 'error');
+                try { rec.start(); Utils.showToast("Говорите...", 'success', 2000); } catch (e) {}
             },
 
             clearChat() {
-                if (confirm("Очистить весь чат? Это действие нельзя отменить.")) {
+                if (confirm("Очистить чат? База знаний сохранится.")) {
                     GmOne.history = [];
                     GmOne.contextWindow = [];
-                    try {
-                        localStorage.removeItem('gmone_history');
-                    } catch (e) {
-                        console.warn('Failed to clear history:', e);
-                    }
+                    try { localStorage.removeItem('gmone_history'); } catch (e) {}
                     this.chat.innerHTML = '';
                     setTimeout(async () => {
                         await this.appendMessageWithTyping("Чат очищен! 🧹 Начнём сначала?", "bot");
-                        Utils.showToast("Чат очищен", 'success');
                     }, 300);
                 }
             }
@@ -1898,12 +2163,10 @@
             if (window.Telegram?.WebApp) {
                 Telegram.WebApp.ready();
                 Telegram.WebApp.expand();
-                
                 if (Telegram.WebApp.colorScheme === 'dark') {
                     document.documentElement.setAttribute('data-theme', 'dark');
                 }
             }
-            
             GmOneUI.init();
         });
 
