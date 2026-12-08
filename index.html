@@ -148,7 +148,6 @@ mark{background:var(--ink);color:var(--paper);padding:1px 5px;border-radius:4px;
 .bub blockquote{margin:10px 0;padding:8px 14px;border-left:var(--bw2) solid var(--ink);background:var(--paper2);border-radius:0 var(--rs) var(--rs) 0;font-size:14px}
 .cite{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border:2px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink);font-size:10px;font-weight:800;vertical-align:super;margin:0 2px;cursor:pointer;font-family:var(--mono);transition:.15s}
 .cite:hover{background:var(--ink);color:var(--paper)}
-/* ── карточка фактов ── */
 .facts{margin-top:13px;border:var(--bw) solid var(--ink);border-radius:var(--rm);overflow:hidden}
 .facts-h{padding:8px 13px;background:var(--ink);color:var(--paper);font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;font-family:var(--mono);display:flex;align-items:center;gap:8px}
 .facts-h span{margin-left:auto;opacity:.7;font-size:9.5px}
@@ -157,21 +156,18 @@ mark{background:var(--ink);color:var(--paper);padding:1px 5px;border-radius:4px;
 .frow dt{color:var(--soft);font-weight:700;font-size:12px}
 .frow dd{margin:0;font-weight:700;font-family:var(--mono);font-size:12.5px;word-break:break-word}
 .frow dd a{color:var(--ink)}
-/* ── цепочка вывода ── */
 .hops{margin-top:13px;border:var(--bw) dashed var(--line2);border-radius:var(--rm);padding:12px 13px;background:var(--paper2)}
 .hops-t{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--faint);font-family:var(--mono);margin-bottom:9px}
 .chain{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
 .node{padding:5px 10px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);font-size:12px;font-weight:800;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .node.end{background:var(--ink);color:var(--paper)}
 .arrow{font-size:10px;color:var(--soft);font-family:var(--mono);font-weight:800;white-space:nowrap}
-/* ── уточнение ── */
 .clar{margin-top:13px;display:flex;flex-direction:column;gap:8px}
 .clar button{display:flex;gap:11px;align-items:flex-start;text-align:left;padding:11px 13px;border:var(--bw) solid var(--ink);border-radius:var(--rm);background:var(--paper);transition:.16s var(--spring)}
 .clar button:hover{transform:translate(-2px,-2px);box-shadow:var(--stamp)}
 .clar .ci{width:26px;height:26px;border:2px solid var(--ink);border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:800;flex-shrink:0;font-family:var(--mono)}
 .clar .ct{font-weight:800;font-size:13.5px;display:block}
 .clar .cd{font-size:11.5px;color:var(--soft);line-height:1.45;display:block;margin-top:2px}
-/* ── проверка и расхождения ── */
 .ver{display:inline-flex;align-items:center;gap:7px;margin-top:11px;padding:5px 11px;border:2px solid var(--ok);border-radius:99px;font-size:10.5px;font-weight:800;color:var(--ok);font-family:var(--mono);letter-spacing:.4px;text-transform:uppercase;cursor:pointer;background:var(--paper)}
 .ver:hover{background:var(--ok);color:var(--paper)}
 .ver.part{border-color:var(--warn);color:var(--warn)}
@@ -329,6 +325,14 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:7px;bac
 .swatch{width:74px;text-align:center}
 .swatch i{display:block;height:52px;border:var(--bw) solid var(--ink);border-radius:14px;margin-bottom:6px}
 .swatch small{font-family:var(--mono);font-size:9.5px;color:var(--faint)}
+.testbox{margin-top:14px;border:var(--bw) solid var(--ink);border-radius:var(--rm);overflow:hidden}
+.testrow{display:flex;gap:10px;align-items:flex-start;padding:9px 13px;font-size:12.5px;border-top:2px solid var(--line)}
+.testrow:first-child{border-top:none}
+.testrow .ts{width:20px;height:20px;border:2px solid var(--ink);border-radius:6px;display:grid;place-items:center;font-size:10px;font-weight:800;flex-shrink:0;font-family:var(--mono)}
+.testrow.pass .ts{background:var(--ok);color:var(--paper);border-color:var(--ok)}
+.testrow.fail .ts{background:var(--danger);color:var(--paper);border-color:var(--danger)}
+.testrow .tn{flex:1;min-width:0;font-weight:700}
+.testrow .td{font-family:var(--mono);font-size:10.5px;color:var(--faint);display:block;margin-top:2px;font-weight:400}
 .toasts{position:fixed;top:calc(var(--top) + 14px);left:50%;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:9px;align-items:center;pointer-events:none;width:min(470px,calc(100% - 26px))}
 .toast{pointer-events:auto;display:flex;align-items:center;gap:11px;padding:12px 16px;border:var(--bw) solid var(--ink);border-radius:var(--rm);background:var(--paper);box-shadow:var(--stamp);font-size:13px;font-weight:700;animation:tin .38s var(--spring);max-width:100%}
 .toast.out{animation:tout .28s var(--ease) forwards}
@@ -415,7 +419,7 @@ textarea.fld{resize:vertical;min-height:112px;line-height:1.6;font-size:14px}
   <button class="nav" data-s="mind"><span class="ni">◈</span><span>Мышление</span></button>
   <button class="nav" data-s="memory"><span class="ni">▣</span><span>Память</span><span class="cnt" id="memCnt">0</span></button>
   <button class="nav" data-s="system"><span class="ni">⬡</span><span>Система</span></button>
-  <div class="railnote"><b>Как я думаю</b>Понимаю вопрос → выбираю смысл сущности → читаю нужные разделы статей → беру точные факты из Wikidata → проверяю каждое предложение источником.</div>
+  <div class="railnote"><b>Как я думаю</b>Понимаю вопрос → выбираю смысл → читаю нужные разделы → беру факты Wikidata → проверяю каждое предложение источником.</div>
 </nav>
 
 <main class="stage">
@@ -426,7 +430,7 @@ textarea.fld{resize:vertical;min-height:112px;line-height:1.6;font-size:14px}
       <span class="mp click" id="mCache">⬡ 0</span>
       <span class="mp click" id="mNet">◉ онлайн</span>
     </div></div>
-    <div class="scroll" id="chatScroll"><div class="thread" id="thread" aria-live="polite"></div></div>
+    <div class="scroll" id="chatScroll"><div class="thread" id="thread"></div></div>
     <button class="down" id="downBtn">↓</button>
     <div class="comp"><div class="cwrap">
       <div class="modes" id="modes">
@@ -468,7 +472,7 @@ textarea.fld{resize:vertical;min-height:112px;line-height:1.6;font-size:14px}
         <h2 class="h1">◈ Параметры мышления</h2>
         <p class="sub">Влияют на поиск, отбор разделов, факты и форму ответа. Применяются сразу.</p>
         <div class="ctl"><div class="ctlh"><span>Статей в поиске</span><b id="vDepth">3</b></div><input type="range" id="cDepth" min="1" max="6" step="1" value="3"><div class="ctld">Сколько статей просматривать перед ответом.</div></div>
-        <div class="ctl"><div class="ctlh"><span>Разделов из статьи</span><b id="vSections">2</b></div><input type="range" id="cSections" min="1" max="5" step="1" value="2"><div class="ctld">Ключевое: беру не вступление, а разделы под тип вопроса.</div></div>
+        <div class="ctl"><div class="ctlh"><span>Разделов из статьи</span><b id="vSections">2</b></div><input type="range" id="cSections" min="1" max="5" step="1" value="2"><div class="ctld">Беру не вступление, а разделы под тип вопроса.</div></div>
         <div class="ctl"><div class="ctlh"><span>Фактов в ответе</span><b id="vFacts">4</b></div><input type="range" id="cFacts" min="1" max="8" step="1" value="4"></div>
         <div class="ctl"><div class="ctlh"><span>Строк в карточке фактов</span><b id="vRows">6</b></div><input type="range" id="cRows" min="3" max="10" step="1" value="6"></div>
         <div class="ctl"><div class="ctlh"><span>Порог уверенности</span><b id="vThresh">0.30</b></div><input type="range" id="cThresh" min="0" max="0.8" step="0.05" value="0.3"></div>
@@ -541,25 +545,36 @@ textarea.fld{resize:vertical;min-height:112px;line-height:1.6;font-size:14px}
         <div class="hero"><div id="heroLogo"></div><h1>GmOne</h1><p>Отвечает по открытым знаниям: читает нужные разделы статей, берёт точные факты из Wikidata и проверяет каждое предложение источником.</p></div>
         <div class="feats">
           <div class="feat"><span class="fi">◈</span><b>Разделы, не вступление</b><span>Под «почему» беру механизм, под «как» — устройство, под «когда» — историю.</span></div>
-          <div class="feat"><span class="fi">⬡</span><b>Точные факты</b><span>Даты, население, площадь, координаты — из структурированных утверждений Wikidata.</span></div>
+          <div class="feat"><span class="fi">⬡</span><b>Точные факты</b><span>Даты, население, площадь, координаты — из структурированных утверждений.</span></div>
           <div class="feat"><span class="fi">◉</span><b>Выбор смысла</b><span>Меркурий — планета, элемент или бог? Спрашиваю, если неоднозначно.</span></div>
           <div class="feat"><span class="fi">▤</span><b>Цепочки вывода</b><span>«Столица страны, где родился Тесла» — иду по связям шаг за шагом.</span></div>
-          <div class="feat"><span class="fi">✓</span><b>Проверка</b><span>Каждое предложение подтверждено фрагментом. Клик по цитате открывает его.</span></div>
+          <div class="feat"><span class="fi">✓</span><b>Проверка</b><span>Каждое предложение сверено с текстом статьи. Клик открывает фрагмент.</span></div>
           <div class="feat"><span class="fi">◐</span><b>Расхождения</b><span>Если статья и Wikidata или RU и EN противоречат — показываю оба значения.</span></div>
         </div>
       </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <h2 class="h1">✓ Самопроверка движка</h2>
+        <p class="sub">Локальные тесты калькулятора, стеммера, разбора вопросов, дат Wikidata и цепочек. Без сети.</p>
+        <button class="btn fill" id="runTests">▶ Прогнать тесты</button>
+        <div class="stats" id="testStats"></div>
+        <div class="testbox" id="testBox" style="display:none"></div>
+      </div>
+
       <div class="card" style="margin-bottom:18px">
         <h2 class="h1">⬡ Источники знаний</h2>
         <p class="sub">Открытые базы без ключей и без языковых моделей.</p>
         <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn fill" id="pingAll">⟳ Проверить все</button><button class="btn" id="cacheClear">🧹 Очистить кэш</button></div>
         <div class="srcgrid" id="srcCards"></div>
       </div>
+
       <div class="card" style="margin-bottom:18px">
         <h2 class="h1">⬢ Кэш знаний</h2>
-        <p class="sub">Ответы, статьи и сущности. Работают офлайн, срок жизни 24 часа.</p>
+        <p class="sub">Ответы и сущности. Работают офлайн, срок жизни 24 часа.</p>
         <div class="stats" id="cacheStats"></div>
         <div class="clist" id="cacheList"></div>
       </div>
+
       <div class="card" style="margin-bottom:18px">
         <h2 class="h1">◐ Фирменный стиль</h2>
         <p class="sub">Два цвета логотипа и толстый контур. Тема «чернила» — инверсия той же пары.</p>
@@ -578,14 +593,15 @@ textarea.fld{resize:vertical;min-height:112px;line-height:1.6;font-size:14px}
           <span class="kbd">/</span> ввод · <span class="kbd">Esc</span> закрыть · <span class="kbd">Ctrl</span>+<span class="kbd">K</span> диалоги · <span class="kbd">Ctrl</span>+<span class="kbd">N</span> новый<br>
           <b style="color:var(--ink)">Команды:</b> /help · /calc · /time · /entity · /hop · /memory · /sources · /stats · /forget · /export · /clear
         </div>
-        <div class="codebox">Проверь новый движок:
-• почему небо голубое          → раздел «Цвет неба»
+        <div class="codebox">Проверь движок:
+• почему небо голубое          → раздел о цвете неба
 • как работает фотосинтез      → раздел механизма
 • Меркурий                     → уточнение смысла
 • население Минска             → точное число Wikidata
-• столица страны, где родился Тесла → цепочка
+• столица страны где родился Тесла → цепочка
 • когда основали Минск         → дата из структуры</div>
       </div>
+
       <div class="card">
         <h2 class="h1">▣ Данные и проект</h2>
         <div class="stats" id="sysStats"></div>
@@ -593,7 +609,7 @@ textarea.fld{resize:vertical;min-height:112px;line-height:1.6;font-size:14px}
         <div style="font-size:14px;line-height:1.9;color:var(--soft)">
           <b style="color:var(--ink)">Разработка:</b> Tegcompany<br>
           <b style="color:var(--ink)">Автор:</b> Артём Юркевич<br>
-          <b style="color:var(--ink)">Версия:</b> 9.0 · Deep Knowledge<br><br>
+          <b style="color:var(--ink)">Версия:</b> 9.1 · Audited<br><br>
           <b style="color:var(--ink)">Принцип:</b> не притворяться всезнающим. Нет данных — говорю прямо.<br><br>
           <b style="color:var(--ink)">Start Smart</b>
         </div>
@@ -610,27 +626,27 @@ textarea.fld{resize:vertical;min-height:112px;line-height:1.6;font-size:14px}
 </main>
 
 <div class="scrim" id="drScrim"></div>
-<aside class="drawer" id="drawer">
-  <div class="dhead"><div style="flex:1;min-width:0"><div class="lab" id="drKind">Запись</div><div style="font-family:var(--d);font-size:19px;font-weight:800;line-height:1.3" id="drTitle">—</div></div><button class="dclose" id="drClose">✕</button></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle">
+  <div class="dhead"><div style="flex:1;min-width:0"><div class="lab" id="drKind">Запись</div><div style="font-family:var(--d);font-size:19px;font-weight:800;line-height:1.3" id="drTitle">—</div></div><button class="dclose" id="drClose" aria-label="Закрыть">✕</button></div>
   <div class="dbody" id="drBody"></div>
 </aside>
 
-<div class="toasts" id="toasts"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
 
-<div class="modalw" id="modal"><div class="modal">
+<div class="modalw" id="modal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modTitle">
   <span class="mi" id="modIcon">◉</span><h3 id="modTitle"></h3><p id="modText"></p>
-  <div class="fr" id="modInputRow" style="display:none"><label id="modInputLabel">Значение</label><input class="fld" id="modInput"></div>
+  <div class="fr" id="modInputRow" style="display:none"><label id="modInputLabel" for="modInput">Значение</label><input class="fld" id="modInput"></div>
   <div class="macts"><button class="btn ghost" id="modCancel">Отмена</button><button class="btn fill" id="modOk">ОК</button></div>
 </div></div>
 
-<div class="modalw" id="memModal"><div class="modal">
+<div class="modalw" id="memModal"><div class="modal" role="dialog" aria-modal="true">
   <span class="mi">▣</span><h3>Записать в память</h3><p>Факт будет учитываться в ответах.</p>
-  <div class="fr"><label>Что запомнить</label><textarea class="fld" id="mmText" placeholder="Например: я работаю над GmOne и предпочитаю краткие ответы"></textarea></div>
-  <div class="fr"><label>Категория</label><select class="fld" id="mmCat"><option value="profile">О пользователе</option><option value="preference">Предпочтение</option><option value="project">Проект</option><option value="fact">Факт</option><option value="note">Заметка</option></select></div>
+  <div class="fr"><label for="mmText">Что запомнить</label><textarea class="fld" id="mmText" placeholder="Например: я работаю над GmOne и предпочитаю краткие ответы"></textarea></div>
+  <div class="fr"><label for="mmCat">Категория</label><select class="fld" id="mmCat"><option value="profile">О пользователе</option><option value="preference">Предпочтение</option><option value="project">Проект</option><option value="fact">Факт</option><option value="note">Заметка</option></select></div>
   <div class="macts"><button class="btn ghost" id="mmCancel">Отмена</button><button class="btn fill" id="mmSave">Записать</button></div>
 </div></div>
 
-<div class="modalw" id="onboard"><div class="modal">
+<div class="modalw" id="onboard"><div class="modal" role="dialog" aria-modal="true">
   <div id="obLogo"></div><h3 id="obTitle"></h3><p id="obText"></p>
   <div class="obox" id="obList"></div><div class="steps" id="obDots"></div>
   <div class="macts"><button class="btn ghost" id="obSkip">Пропустить</button><button class="btn fill" id="obNext">Дальше</button></div>
@@ -648,9 +664,10 @@ const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const now=()=>Date.now();
 const uid=p=>p+now().toString(36)+Math.random().toString(36).slice(2,6);
 const uniq=a=>[...new Set(a)];
+const flat=t=>String(t).replace(/\s+/g,' ').trim();
 
 function LOGO(o){o=o||{};return `<div class="logo${o.pulse?' pulse':''}${o.think?' think':''}${o.cls?' '+o.cls:''}" ${o.style?`style="${o.style}"`:''}>
-<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="GmOne">
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GmOne">
 <g class="ant"><circle class="solid" cx="60" cy="11" r="8"/><rect class="solid" x="56" y="17" width="8" height="13"/></g>
 <rect class="solid" x="11" y="53" width="14" height="25" rx="7"/><rect class="solid" x="95" y="53" width="14" height="25" rx="7"/>
 <rect class="solid" x="47" y="99" width="26" height="13" rx="4"/>
@@ -679,11 +696,22 @@ const Modal={_r:null,
   open(o){$('modIcon').textContent=o.icon||'◉';$('modTitle').textContent=o.title||'';$('modText').innerHTML=o.text||'';
     $('modOk').textContent=o.ok||'ОК';$('modCancel').textContent=o.cancel||'Отмена';$('modOk').className='btn '+(o.danger?'bad':'fill');
     $('modInputRow').style.display=o.input==null?'none':'block';$('modInputLabel').textContent=o.inputLabel||'Значение';$('modInput').value=o.input||'';
-    $('modal').classList.add('on');if(o.input!=null)setTimeout(()=>$('modInput').focus(),60);
+    $('modal').classList.add('on');Focus.push($('modal'));
+    setTimeout(()=>{(o.input!=null?$('modInput'):$('modOk')).focus();},60);
     return new Promise(r=>{this._r=r;});},
-  close(v){$('modal').classList.remove('on');if(this._r){this._r(v);this._r=null;}},
+  close(v){$('modal').classList.remove('on');Focus.pop();if(this._r){this._r(v);this._r=null;}},
   confirm(o){return this.open(o).then(v=>v!==null);},
   prompt(o){return this.open(Object.assign({},o,{input:o.value||''}));}};
+const Focus={stack:[],
+  push(root){this.stack.push({root,prev:document.activeElement});},
+  pop(){const f=this.stack.pop();if(f&&f.prev&&f.prev.focus)try{f.prev.focus();}catch(e){}},
+  top(){return this.stack.length?this.stack[this.stack.length-1].root:null;},
+  trap(e){const root=this.top();if(!root||e.key!=='Tab')return;
+    const f=root.querySelectorAll('button,input,select,textarea,[href],[tabindex]:not([tabindex="-1"])');
+    const list=[...f].filter(x=>!x.disabled&&x.offsetParent!==null);if(!list.length)return;
+    const first=list[0],last=list[list.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}};
 const Sound={on:true,ctx:null,
   init(){if(this.ctx)return;try{const A=window.AudioContext||window.webkitAudioContext;if(A)this.ctx=new A();}catch(e){}},
   play(k){if(!this.on)return;this.init();const c=this.ctx;if(!c)return;if(c.state==='suspended')c.resume().catch(()=>{});
@@ -691,13 +719,12 @@ const Sound={on:true,ctx:null,
     let t=c.currentTime;S.forEach(([f,d])=>{const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t);
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);
       o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.02);t+=d*.8;});}};
-const DB={
-  quotaWarned:false,
-  get(k,d){try{const v=localStorage.getItem('gm9_'+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
-  set(k,v){try{localStorage.setItem('gm9_'+k,JSON.stringify(v));return true;}
-    catch(e){try{Cache.prune(true);localStorage.setItem('gm9_'+k,JSON.stringify(v));return true;}
+const DB={quotaWarned:false,
+  get(k,d){try{const v=localStorage.getItem('gm91_'+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem('gm91_'+k,JSON.stringify(v));return true;}
+    catch(e){try{Cache.prune(true);localStorage.setItem('gm91_'+k,JSON.stringify(v));return true;}
       catch(e2){if(!this.quotaWarned){this.quotaWarned=true;Toast.show('Хранилище переполнено — очисти кэш в разделе Система','warn',6000);}return false;}}},
-  del(k){try{localStorage.removeItem('gm9_'+k);}catch(e){}}};
+  del(k){try{localStorage.removeItem('gm91_'+k);}catch(e){}}};
 
 /* ═════ ЯЗЫК ═════ */
 const Lang={
@@ -715,30 +742,37 @@ const Lang={
   toks(t){return String(t).toLowerCase().replace(/ё/g,'е').match(/[a-zа-я0-9]+/g)||[];},
   keys(t){const o=[];for(const w of this.toks(t)){if(w.length<3||this.stop.has(w))continue;o.push(this.stem(w));}return o;},
   lemma(t){return this.toks(t).map(w=>this.stem(w)).join(' ');},
-  sents(t){const s=String(t).replace(/\s+/g,' ');return (s.match(/[^.!?…]+[.!?…]+["»)]?|[^.!?…]+$/g)||[s]).map(x=>x.trim()).filter(x=>x.length>20);},
+  sents(t){const s=flat(t);return (s.match(/[^.!?…]+[.!?…]+["»)]?|[^.!?…]+$/g)||[s]).map(x=>x.trim()).filter(x=>x.length>20);},
   norm(t){return String(t).toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();}};
 
 /* ═════ КАЛЬКУЛЯТОР ═════ */
-const Calc={eval(src){
-  let s=String(src).toLowerCase().replace(/ё/g,'е').replace(/,/g,'.').replace(/[×хx]/g,'*').replace(/÷/g,'/').replace(/\s+/g,'');
-  s=s.replace(/(\d+(?:\.\d+)?)%от(\d+(?:\.\d+)?)/g,'($1/100*$2)').replace(/(\d+(?:\.\d+)?)%/g,'($1/100)').replace(/\^/g,'**');
-  if(!/^[-+*/().0-9e]*$/.test(s.replace(/\*\*/g,'*'))||!/\d/.test(s))return null;
-  let i=0;const peek=()=>s[i];
-  const expr=()=>{let v=term();while(peek()==='+'||peek()==='-'){const o=s[i++];const r=term();if(r===null)return null;v=o==='+'?v+r:v-r;}return v;};
-  const term=()=>{let v=power();while(peek()==='*'||peek()==='/'){const o=s[i++];const r=power();if(r===null)return null;if(o==='/'){if(r===0)return null;v/=r;}else v*=r;}return v;};
-  const power=()=>{const v=unary();if(peek()==='*'&&s[i+1]==='*'){i+=2;const r=power();if(r===null)return null;return Math.pow(v,r);}return v;};
-  const unary=()=>{if(peek()==='-'){i++;const v=unary();return v===null?null:-v;}if(peek()==='+'){i++;return unary();}return atom();};
-  const atom=()=>{if(peek()==='('){i++;const v=expr();if(peek()!==')')return null;i++;return v;}
-    const m=/^\d+(?:\.\d+)?(?:e[-+]?\d+)?/.exec(s.slice(i));if(!m)return null;i+=m[0].length;return parseFloat(m[0]);};
-  try{const v=expr();if(i!==s.length||v===null||!isFinite(v))return null;return v;}catch(e){return null;}},
-  fmt(v){return String(Math.round(v*1e10)/1e10).replace(/\B(?=(\d{3})+(?!\d))/g,' ');}};
+const Calc={
+  eval(src){
+    let s=String(src).toLowerCase().replace(/ё/g,'е').replace(/,/g,'.').replace(/[×хx]/g,'*').replace(/÷/g,'/').replace(/\s+/g,'');
+    s=s.replace(/(\d+(?:\.\d+)?)%от(\d+(?:\.\d+)?)/g,'($1/100*$2)').replace(/(\d+(?:\.\d+)?)%/g,'($1/100)').replace(/\^/g,'**');
+    if(!/^[-+*/().0-9e]*$/.test(s.replace(/\*\*/g,'*'))||!/\d/.test(s))return null;
+    let i=0;const peek=()=>s[i];
+    const expr=()=>{let v=term();while(peek()==='+'||peek()==='-'){const o=s[i++];const r=term();if(r===null)return null;v=o==='+'?v+r:v-r;}return v;};
+    const term=()=>{let v=power();while(peek()==='*'||peek()==='/'){const o=s[i++];const r=power();if(r===null)return null;if(o==='/'){if(r===0)return null;v/=r;}else v*=r;}return v;};
+    const power=()=>{const v=unary();if(peek()==='*'&&s[i+1]==='*'){i+=2;const r=power();if(r===null)return null;return Math.pow(v,r);}return v;};
+    const unary=()=>{if(peek()==='-'){i++;const v=unary();return v===null?null:-v;}if(peek()==='+'){i++;return unary();}return atom();};
+    const atom=()=>{if(peek()==='('){i++;const v=expr();if(peek()!==')')return null;i++;return v;}
+      const m=/^\d+(?:\.\d+)?(?:e[-+]?\d+)?/.exec(s.slice(i));if(!m)return null;i+=m[0].length;return parseFloat(m[0]);};
+    try{const v=expr();if(i!==s.length||v===null||!isFinite(v))return null;return v;}catch(e){return null;}},
+  /* ИСПРАВЛЕНО: группировка только целой части, дробь не рвётся пробелами */
+  fmt(v){
+    if(typeof v!=='number'||!isFinite(v))return '';
+    const r=Math.round(v*1e10)/1e10;const neg=r<0;const body=String(Math.abs(r));
+    const parts=body.split('.');
+    parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+    return (neg?'-':'')+parts.join('.');}};
 
 /* ═════ РАЗБОР ВОПРОСА ═════ */
 const QA={
   patterns:[
     {t:'calc',re:/(посчитай|сколько будет|вычисли|реши|^\d[\d\s+\-*/().^%]*$|процент от|% от)/i},
     {t:'weather',re:/(погода|температур|прогноз|дождь будет|сколько градусов)/i},
-    {t:'rate',re:/(курс валют|курс доллар|курс евро|обменник)/i},
+    {t:'rate',re:/(курс\s+(валют|доллар|евро|рубл)|сколько стоит (доллар|евро)|обменник)/i},
     {t:'translate',re:/(переведи|перевод|как будет на|как сказать на)/i},
     {t:'time',re:/(который час|сколько времени|какая дата|какой сегодня день|какой сейчас год|текущая дата)/i},
     {t:'person',re:/^(кто такой|кто такая|кто это|кто есть|кто был)/i},
@@ -756,7 +790,7 @@ const QA={
     /^(где находится|где расположен|где расположена|где)\s+/i,
     /^(когда (был |была |было )?(основан|основана|основано|создан|создана|появился|появилась)|когда)\s+/i,
     /^(сколько|какова|какой|какая|какое)\s+/i,/^(перечисли|назови|список)\s+/i],
-  analyze(text){const raw=text.trim();let type='general';
+  analyze(text){const raw=String(text).trim();let type='general';
     for(const p of this.patterns){if(p.re.test(raw)){type=p.t;break;}}
     let topic=raw.replace(/[?!.]+$/,'').trim();
     for(const s of this.strip)topic=topic.replace(s,'');
@@ -786,25 +820,18 @@ const QA={
     general:[]}[t]||[];},
   junkSection:/^(см\.?\s*также|примечани|литератур|ссылк|источник|галере|сноск|библиограф|see also|references|external links|bibliography|further reading|notes|sources)/i};
 
-/* ═════ СЕТЬ С ПОВТОРАМИ ═════ */
-const Net={
-  stats:{calls:0,retries:0,fails:0},
-  async json(url,ms,tries){
-    const max=tries==null?2:tries;
-    for(let a=0;a<=max;a++){
-      const c=new AbortController();const t=setTimeout(()=>c.abort(),ms||9000);
-      try{
-        this.stats.calls++;
-        const r=await fetch(url,{signal:c.signal,mode:'cors',cache:'no-store'});
-        clearTimeout(t);
+/* ═════ СЕТЬ ═════ */
+const Net={stats:{calls:0,retries:0,fails:0},
+  async json(url,ms,tries){const max=tries==null?2:tries;
+    for(let a=0;a<=max;a++){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms||9000);
+      try{this.stats.calls++;
+        const r=await fetch(url,{signal:c.signal,mode:'cors',cache:'no-store'});clearTimeout(t);
         if(r.status===429||r.status>=500){if(a<max){this.stats.retries++;await sleep(400*Math.pow(2,a)+Math.random()*250);continue;}throw new Error('HTTP '+r.status);}
         if(!r.ok)throw new Error('HTTP '+r.status);
         return await r.json();
       }catch(e){clearTimeout(t);
         if(a<max&&(e.name==='AbortError'||/fetch|network|Failed/i.test(e.message))){this.stats.retries++;await sleep(400*Math.pow(2,a)+Math.random()*250);continue;}
-        this.stats.fails++;throw new Error(e.name==='AbortError'?'таймаут':e.message);}
-    }
-  }};
+        this.stats.fails++;throw new Error(e.name==='AbortError'?'таймаут':e.message);}}}};
 
 /* ═════ WIKIPEDIA ═════ */
 const Wiki={
@@ -820,21 +847,20 @@ const Wiki={
     return {title:p.title,text:String(p.extract).slice(0,160000),url:p.fullurl||`https://${lang}.wikipedia.org/wiki/${encodeURIComponent(p.title)}`,disambig:!!(p.pageprops&&('disambiguation' in p.pageprops)),lang};},
   async lead(title,lang){try{const d=await Net.json(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`,7000);
     if(d.extract)return {title:d.title,text:d.extract,url:(d.content_urls&&d.content_urls.desktop&&d.content_urls.desktop.page)||'',lang,desc:d.description||''};}catch(e){}return null;},
-  sections(text){
-    const lines=String(text).split('\n');const out=[];let cur={title:'Вступление',level:1,body:[]};
+  sections(text){const lines=String(text).split('\n');const out=[];let cur={title:'Вступление',level:1,body:[]};
     for(const ln of lines){const m=/^(={2,6})\s*(.+?)\s*\1$/.exec(ln.trim());
       if(m){out.push(cur);cur={title:m[2],level:m[1].length,body:[]};}else cur.body.push(ln);}
     out.push(cur);
-    return out.map(s=>({title:s.title,level:s.level,text:s.body.join('\n').replace(/\n{3,}/g,'\n\n').trim()}))
+    return out.map(s=>({title:s.title,level:s.level,text:flat(s.body.join('\n'))}))
       .filter(s=>s.text.length>60&&!QA.junkSection.test(s.title));},
   pickSections(page,q,cfg){
     const secs=this.sections(page.text);
-    if(!secs.length)return [{title:'Текст',text:page.text.slice(0,6000),score:1}];
+    if(!secs.length)return [{title:'Текст',text:flat(page.text).slice(0,6000),score:1}];
     const hints=QA.sectionHints(q.type);const keys=new Set(q.keys);
     const scored=secs.map((s,i)=>{
       const tl=s.title.toLowerCase().replace(/ё/g,'е');
       let hint=0;hints.forEach(h=>{if(tl.indexOf(h)>=0)hint++;});
-      const sk=Lang.keys(s.text.slice(0,2600));const set=new Set(sk);
+      const set=new Set(Lang.keys(s.text.slice(0,2600)));
       let cov=0;keys.forEach(k=>{if(set.has(k))cov++;});
       const cover=keys.size?cov/keys.size:0;
       let sc=hint*2.2+cover*2.4+(s.level===2?.35:0)+(i===0?.5:0)+Math.min(s.text.length/4000,.5);
@@ -843,8 +869,7 @@ const Wiki={
       if(s.text.length<160)sc-=.6;
       return Object.assign({},s,{score:sc});});
     scored.sort((a,b)=>b.score-a.score);
-    const lead=secs[0];
-    const chosen=scored.slice(0,cfg.sections);
+    const lead=secs[0];const chosen=scored.slice(0,cfg.sections);
     if((q.type==='definition'||q.type==='person')&&lead&&!chosen.some(c=>c.title===lead.title))chosen.unshift(Object.assign({},lead,{score:1}));
     return chosen.slice(0,cfg.sections+1);}};
 
@@ -858,39 +883,52 @@ const PROPS={
   P37:{l:'Официальный язык'},P38:{l:'Валюта'},P856:{l:'Сайт'},P1128:{l:'Сотрудников'},
   P1083:{l:'Вместимость'},P30:{l:'Континент'},P1376:{l:'Столица для'},P206:{l:'У водоёма'},
   P170:{l:'Автор'},P50:{l:'Автор'},P577:{l:'Дата публикации'},P136:{l:'Жанр'},
-  P2049:{l:'Ширина'},P2043:{l:'Длина'},P1082:{l:'Население'}};
-const REL={
-  'столица':'P36','страна':'P17','население':'P1082','площадь':'P2046','президент':'P35',
-  'валюта':'P38','язык':'P37','место рождения':'P19','родился':'P19','родилась':'P19',
-  'место смерти':'P20','умер':'P20','профессия':'P106','род деятельности':'P106',
-  'дата рождения':'P569','дата смерти':'P570','основан':'P571','основана':'P571','основано':'P571',
-  'континент':'P30','гражданство':'P27','высота':'P2044','координаты':'P625','длина':'P2043','ширина':'P2049'};
+  P2049:{l:'Ширина'},P2043:{l:'Длина'}};
+/* ИСПРАВЛЕНО: relations как шаблоны с падежами — «страны», «население», «площадью» */
+const REL=[
+  {re:/столиц[аыуеі]/,pid:'P36',l:'столица'},
+  {re:/стран[аыуеі]/,pid:'P17',l:'страна'},
+  {re:/населени[еяию]/,pid:'P1082',l:'население'},
+  {re:/площад[ьи]/,pid:'P2046',l:'площадь'},
+  {re:/президент[ауе]?/,pid:'P35',l:'президент'},
+  {re:/валют[аыуе]/,pid:'P38',l:'валюта'},
+  {re:/официальн\w*\s+язык[аеу]?/,pid:'P37',l:'язык'},
+  {re:/место\s+рождения/,pid:'P19',l:'место рождения'},
+  {re:/родил(ся|ась|ись)/,pid:'P19',l:'родился'},
+  {re:/место\s+смерти/,pid:'P20',l:'место смерти'},
+  {re:/умер(ла)?/,pid:'P20',l:'умер'},
+  {re:/род\s+деятельности|професси[яи]/,pid:'P106',l:'род деятельности'},
+  {re:/дат[аы]\s+рождения/,pid:'P569',l:'дата рождения'},
+  {re:/дат[аы]\s+смерти/,pid:'P570',l:'дата смерти'},
+  {re:/основан[аыо]?|date\s+of\s+foundation/,pid:'P571',l:'основано'},
+  {re:/континент[ауе]?/,pid:'P30',l:'континент'},
+  {re:/гражданств[оа]/,pid:'P27',l:'гражданство'},
+  {re:/высот[аыуе]/,pid:'P2044',l:'высота'},
+  {re:/координат[ыа]/,pid:'P625',l:'координаты'},
+  {re:/длин[аыуе]/,pid:'P2043',l:'длина'},
+  {re:/ширин[аыуе]/,pid:'P2049',l:'ширина'}];
+const UNIT_SYM={Q712226:'км²',Q25343:'м²',Q81294:'га',Q11573:'м',Q828224:'км',Q5:'чел.',Q11574:'с',Q7727:'мин',Q25235:'ч',Q41803:'г',Q11570:'кг',Q199:'',Q15617994:'чел.'};
 const WD={
   mem:{},
   async search(q,lang){const t0=now();
     try{const d=await Net.json(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=${lang||'ru'}&uselang=ru&limit=6&format=json&origin=*`);
       Sources.mark('wikidata','ok',now()-t0);
-      return (d.search||[]).map(x=>({id:x.id,label:x.label,description:x.description||'',concepturi:x.concepturi}));
+      return (d.search||[]).map(x=>({id:x.id,label:x.label,description:x.description||''}));
     }catch(e){Sources.mark('wikidata','err',now()-t0);return [];}},
   async get(ids){
     const need=uniq(ids).filter(i=>i&&!this.mem[i]);
-    if(need.length){
-      for(let i=0;i<need.length;i+=40){
-        const chunk=need.slice(i,i+40);const t0=now();
-        try{const d=await Net.json(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${chunk.join('|')}&props=labels|descriptions|claims|sitelinks&languages=ru|en&sitefilter=ruwiki|enwiki&format=json&origin=*`,12000);
-          Sources.mark('wikidata','ok',now()-t0);
-          const ents=d.entities||{};Object.keys(ents).forEach(k=>{this.mem[k]=ents[k];});
-        }catch(e){Sources.mark('wikidata','err',now()-t0);chunk.forEach(k=>{this.mem[k]=null;});}
-      }}
+    if(need.length){for(let i=0;i<need.length;i+=40){const chunk=need.slice(i,i+40);const t0=now();
+      try{const d=await Net.json(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${chunk.join('|')}&props=labels|descriptions|claims|sitelinks&languages=ru|en&sitefilter=ruwiki|enwiki&format=json&origin=*`,12000);
+        Sources.mark('wikidata','ok',now()-t0);
+        const ents=d.entities||{};Object.keys(ents).forEach(k=>{this.mem[k]=ents[k];});
+      }catch(e){Sources.mark('wikidata','err',now()-t0);chunk.forEach(k=>{this.mem[k]=null;});}}}
     const out={};uniq(ids).forEach(i=>{if(this.mem[i])out[i]=this.mem[i];});return out;},
   label(ent,lang){if(!ent)return '';const L=ent.labels||{};return (L[lang]&&L[lang].value)||(L.ru&&L.ru.value)||(L.en&&L.en.value)||ent.id;},
-  desc(ent){const D=ent&&ent.descriptions||{};return (D.ru&&D.ru.value)||(D.en&&D.en.value)||'';},
+  desc(ent){const D=(ent&&ent.descriptions)||{};return (D.ru&&D.ru.value)||(D.en&&D.en.value)||'';},
   best(claims){if(!claims||!claims.length)return null;
     const ok=claims.filter(c=>c.mainsnak&&c.mainsnak.snaktype==='value'&&c.rank!=='deprecated');
     return ok.find(c=>c.rank==='preferred')||ok[0]||null;},
-  value(claim){
-    const dv=claim&&claim.mainsnak&&claim.mainsnak.datavalue;if(!dv)return null;
-    const v=dv.value;
+  value(claim){const dv=claim&&claim.mainsnak&&claim.mainsnak.datavalue;if(!dv)return null;const v=dv.value;
     switch(dv.type){
       case 'time':return {kind:'time',time:v.time,precision:v.precision};
       case 'quantity':return {kind:'quantity',amount:parseFloat(v.amount),unit:String(v.unit||'').split('/').pop()};
@@ -899,45 +937,49 @@ const WD={
       case 'string':return {kind:'string',value:v};
       case 'monolingualtext':return {kind:'string',value:v.text};
       default:return null;}},
-  async resolveEntities(vals){
-    const ids=vals.filter(v=>v&&v.kind==='entity').map(v=>v.id);
-    if(!ids.length)return {};return await this.get(ids);},
+  /* ИСПРАВЛЕНО: точность Wikidata 9=год, 10=месяц, 11=день (было перепутано) */
   fmtTime(v){
     const m=/^([+-])(\d{1,16})-(\d{2})-(\d{2})/.exec(v.time||'');if(!m)return v.time||'';
     const bc=m[1]==='-',y=parseInt(m[2],10),mo=+m[3],d=+m[4],p=v.precision;
     const M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
     let s;
-    if(p>=10&&mo>0)s=`${d>0&&p>=11?d+' ':''}${M[mo-1]} ${y}`;
-    else if(p===10&&mo>0)s=`${M[mo-1]} ${y}`;
-    else if(p===9&&d>0&&mo>0)s=`${d} ${M[mo-1]} ${y}`;
-    else if(p===8||p<8&&y<3000)s=`${y} год`;
+    if(p>=11&&mo>0&&d>0)s=`${d} ${M[mo-1]} ${y}`;
+    else if(p>=10&&mo>0)s=`${M[mo-1]} ${y}`;
+    else if(p===9||p===8)s=`${y} год`;
+    else if(p===8)s=`${Math.floor(y/10)*10}-е годы`;
     else if(p===7)s=`${Math.floor((y-1)/100)+1} век`;
     else if(p===6)s=`${Math.floor((y-1)/1000)+1}-е тысячелетие`;
-    else s=String(y);
-    if(p===9&&d>0&&mo>0)s=`${d} ${M[mo-1]} ${y}`;
+    else if(p<=5)s=Calc.fmt(y)+' лет';
+    else s=`${y} год`;
+    if(p===8)s=`${Math.floor(y/10)*10}-е годы`;
     return bc?s+' до н. э.':s;},
-  fmtQty(v,pid){
-    let n=v.amount,u=v.unit;
+  fmtQty(v,pid,sym){
+    let n=v.amount;const u=v.unit;
     if(!isFinite(n))return '';
     if(pid==='P1082'||pid==='P1128'||pid==='P1083')return Calc.fmt(Math.round(n))+' чел.';
-    if(pid==='P2046'){if(u==='Q25343'){n=n/1e6;u='Q712226';}return Calc.fmt(Math.round(n*100)/100)+' км²';}
-    if(pid==='P2044'||pid==='P2048'||pid==='P2043'||pid==='P2049')return Calc.fmt(Math.round(n*100)/100)+' м';
+    if(pid==='P2046'){
+      if(u==='Q25343')n/=1e6;else if(u==='Q81294')n/=100;else if(u!=='Q712226')return Calc.fmt(Math.round(n*100)/100)+(sym?' '+sym:'');
+      return Calc.fmt(Math.round(n*100)/100)+' км²';}
+    if(pid==='P2044'||pid==='P2048'||pid==='P2043'||pid==='P2049'){
+      if(u==='Q828224')return Calc.fmt(Math.round(n*1000)/1000)+' км';
+      if(u&&u!=='Q11573'&&UNIT_SYM[u]==null&&sym)return Calc.fmt(Math.round(n*100)/100)+' '+sym;
+      return Calc.fmt(Math.round(n*100)/100)+' м';}
     if(pid==='P2067')return Calc.fmt(n)+' кг';
-    const U={Q712226:'км²',Q25343:'м²',Q11573:'м',Q828224:'км',Q5:'чел.',Q11574:'с',Q7727:'мин',Q25235:'ч',Q41803:'г',Q11570:'кг',Q199:''};
-    const unit=U[u]!=null?U[u]:'';
-    return Calc.fmt(Math.round(n*1000)/1000)+(unit?' '+unit:'');},
+    return Calc.fmt(Math.round(n*1000)/1000)+(sym?' '+sym:'');},
   fmtCoord(v){const f=x=>Math.abs(x).toFixed(4)+'°';return `${f(v.lat)} ${v.lat>=0?'с. ш.':'ю. ш.'}, ${f(v.lon)} ${v.lon>=0?'в. д.':'з. д.'}`;},
   async render(v,pid){
     if(!v)return '';
     if(v.kind==='time')return this.fmtTime(v);
-    if(v.kind==='quantity')return this.fmtQty(v,pid);
+    if(v.kind==='quantity'){let sym=UNIT_SYM[v.unit];
+      if(sym==null&&v.unit&&/^Q\d+$/.test(v.unit)){const m=await this.get([v.unit]);sym=this.label(m[v.unit])||'';}
+      return this.fmtQty(v,pid,sym||'');}
     if(v.kind==='coord')return this.fmtCoord(v);
     if(v.kind==='string')return v.value;
     if(v.kind==='entity'){const e=await this.get([v.id]);return this.label(e[v.id])||v.id;}
     return '';},
   factOrder(ent,type){
     const cl=ent.claims||{};
-    const isPerson=!!(cl.P31||[]).some(c=>{const v=WD.value(c);return v&&v.id==='Q5';});
+    const isPerson=(cl.P31||[]).some(c=>{const v=WD.value(c);return v&&v.id==='Q5';});
     const isPlace=!!(cl.P625||cl.P1082||cl.P2046||cl.P36);
     if(isPerson)return ['P569','P570','P19','P20','P27','P106','P571','P856'];
     if(type==='when')return ['P571','P576','P17','P36','P1082','P2046','P625','P856'];
@@ -945,42 +987,36 @@ const WD={
     return ['P31','P571','P17','P106','P170','P136','P1082','P2046','P856'];},
   async facts(qid,type,limit){
     const map=await this.get([qid]);const ent=map[qid];if(!ent||!ent.claims)return {rows:[],ent:null};
-    const order=this.factOrder(ent,type);const rows=[];const raw={};
+    const order=this.factOrder(ent,type);const rows=[];
     for(const pid of order){
       if(rows.length>=limit)break;
       const claim=this.best(ent.claims[pid]);if(!claim)continue;
       const v=this.value(claim);if(!v)continue;
-      let text=await this.render(v,pid);
+      let text=await this.render(v,pid);if(!text)continue;
       if(pid==='P106'||pid==='P31'||pid==='P37'){
         const extra=(ent.claims[pid]||[]).slice(0,4).map(c=>this.value(c)).filter(x=>x&&x.kind==='entity'&&x.id!==v.id);
         if(extra.length){const em=await this.get(extra.map(x=>x.id));
-          const names=[text].concat(extra.map(x=>this.label(em[x.id])).filter(Boolean));
-          text=uniq(names).slice(0,4).join(', ');}
+          text=uniq([text].concat(extra.map(x=>this.label(em[x.id])).filter(Boolean))).slice(0,4).join(', ');}
         if(pid==='P31'&&/человек|human/i.test(text))continue;}
       if(pid==='P856'&&/^https?:/.test(text))text=`<a href="${esc(text)}" target="_blank" rel="noopener">${esc(text.replace(/^https?:\/\//,'').replace(/\/$/,'').slice(0,40))}</a>`;
       else text=esc(text);
-      if(!text)continue;
-      rows.push({label:(PROPS[pid]||{l:pid}).l,value:text,pid});
-      raw[pid]=v;}
-    return {rows,ent,raw};}};
+      rows.push({label:(PROPS[pid]||{l:pid}).l,value:text,pid});}
+    return {rows,ent};}};
 
 /* ═════ ВЫБОР СМЫСЛА ═════ */
 const Sense={
   async candidates(topic,q,lang){
     const [wd,ws]=await Promise.all([WD.search(topic,lang==='en'?'en':'ru'),Wiki.search(topic,lang).catch(()=>[])]);
     const out=[];
-    wd.slice(0,5).forEach(w=>out.push({qid:w.id,label:w.label,desc:w.description,wiki:null,src:'wd'}));
-    ws.slice(0,4).forEach(w=>{
-      const bare=w.title.replace(/\s*\([^)]*\)\s*$/,'');
-      if(!out.some(o=>Lang.norm(o.label)===Lang.norm(bare)))
-        out.push({qid:null,label:w.title,desc:w.snippet.slice(0,110),wiki:w.title,src:'wiki'});});
-    if(out.length){const withQ=out.filter(o=>o.qid).map(o=>o.qid);
-      if(withQ.length){const ents=await WD.get(withQ);
-        out.forEach(o=>{if(o.qid&&ents[o.qid]){const e=ents[o.qid];
-          o.desc=o.desc||WD.desc(e);
-          const sl=e.sitelinks||{};
-          o.wiki=(sl[lang+'wiki']&&sl[lang+'wiki'].title)||(sl.ruwiki&&sl.ruwiki.title)||(sl.enwiki&&sl.enwiki.title)||o.wiki;
-          o.wikiLang=sl[lang+'wiki']?lang:(sl.ruwiki?'ru':(sl.enwiki?'en':null));}});}}
+    wd.slice(0,5).forEach(w=>out.push({qid:w.id,label:w.label,desc:w.description,wiki:null}));
+    ws.slice(0,4).forEach(w=>{const bare=w.title.replace(/\s*\([^)]*\)\s*$/,'');
+      if(!out.some(o=>Lang.norm(o.label)===Lang.norm(bare)))out.push({qid:null,label:w.title,desc:w.snippet.slice(0,110),wiki:w.title});});
+    const withQ=out.filter(o=>o.qid).map(o=>o.qid);
+    if(withQ.length){const ents=await WD.get(withQ);
+      out.forEach(o=>{if(o.qid&&ents[o.qid]){const e=ents[o.qid];o.desc=o.desc||WD.desc(e);
+        const sl=e.sitelinks||{};
+        o.wiki=(sl[lang+'wiki']&&sl[lang+'wiki'].title)||(sl.ruwiki&&sl.ruwiki.title)||(sl.enwiki&&sl.enwiki.title)||o.wiki;
+        o.wikiLang=sl[lang+'wiki']?lang:(sl.ruwiki?'ru':(sl.enwiki?'en':null));}});}
     return out;},
   score(cand,q,ctx){
     const text=Lang.norm((cand.label||'')+' '+(cand.desc||''));
@@ -990,7 +1026,6 @@ const Sense={
     if(q.type==='person'&&/человек|human|род|писат|учён|учен|полит|композит|актёр|актер|изобрет|физик|математ/i.test(cand.desc||''))s+=2.2;
     if(q.type==='place'&&/город|стран|село|деревн|област|регион|столиц|река|гор/i.test(cand.desc||''))s+=2.2;
     if(q.type==='quantity'&&/город|стран|населен|площад/i.test(cand.desc||''))s+=1.4;
-    if(q.type==='definition'&&/планет|элемент|веществ|бог|мифолог|устройств|прибор|единиц/i.test(cand.desc||''))s+=.6;
     if(!cand.desc)s-=1.2;
     if(!cand.wiki)s-=.8;
     return s;},
@@ -1005,24 +1040,24 @@ const Sense={
       Lang.norm(best.label.replace(/\s*\([^)]*\)$/,''))===Lang.norm(second.label.replace(/\s*\([^)]*\)$/,''))&&
       Lang.norm(best.desc)!==Lang.norm(second.desc);
     if(ambiguous)return {status:'clarify',options:scored.slice(0,4)};
-    return {status:'ok',pick:best,alts:scored.slice(1,3)};}};
+    return {status:'ok',pick:best};}};
 
-/* ═════ ЦЕПОЧКИ ВЫВОДА ═════ */
+/* ═════ ЦЕПОЧКИ ═════ */
 const Hop={
   parse(text){
-    const low=text.toLowerCase().replace(/ё/g,'е');
+    const low=String(text).toLowerCase().replace(/ё/g,'е');
     const found=[];
-    Object.keys(REL).sort((a,b)=>b.length-a.length).forEach(k=>{
-      const i=low.indexOf(k);
-      if(i>=0&&!found.some(f=>i>=f.i&&i<f.i+f.k.length))found.push({k,i,pid:REL[k]});});
+    REL.forEach(r=>{const m=r.re.exec(low);if(m)found.push({i:m.index,len:m[0].length,pid:r.pid,l:r.l});});
     if(!found.length)return null;
-    found.sort((a,b)=>a.i-b.i);
-    const last=found[found.length-1];
-    let tail=text.slice(last.i+last.k.length).replace(/^[\s,]+/,'').replace(/[?.!]+$/,'').trim();
-    tail=tail.replace(/^(у|в|во|для|страны|города|человека|этого|этой)\s+/i,'').trim();
+    found.sort((a,b)=>a.i-b.i||b.len-a.len);
+    const clean=[];
+    found.forEach(f=>{if(!clean.some(c=>f.i<c.i+c.len&&c.i<f.i+f.len))clean.push(f);});
+    const last=clean[clean.length-1];
+    let tail=String(text).slice(last.i+last.len).replace(/^[\s,]+/,'').replace(/[?.!]+$/,'').trim();
+    tail=tail.replace(/^(у|в|во|для|страны|города|человека|этого|этой|его|её|ее)\s+/i,'').trim();
     if(tail.length<2)return null;
-    return {entity:tail,chain:found.slice().reverse().map(f=>f.pid),words:found.map(f=>f.k)};},
-  async run(text,q,cfg){
+    return {entity:tail,chain:clean.slice().reverse().map(f=>f.pid),words:clean.map(f=>f.l)};},
+  async run(text,q){
     const plan=this.parse(text);if(!plan)return null;
     Reasoner.step('Цепочка вывода',plan.words.join(' → ')+' · сущность: «'+plan.entity+'»');
     let found=await WD.search(plan.entity,'ru');
@@ -1031,19 +1066,19 @@ const Hop={
     let cur=found[0].id;const hops=[{label:found[0].label,qid:cur}];
     for(const pid of plan.chain){
       const map=await WD.get([cur]);const ent=map[cur];
-      if(!ent){return {ok:false,plan,hops,reason:'сущность недоступна'};}
+      if(!ent)return {ok:false,plan,hops,reason:'сущность недоступна'};
       const claim=WD.best((ent.claims||{})[pid]);
       if(!claim)return {ok:false,plan,hops,reason:`нет свойства «${(PROPS[pid]||{l:pid}).l}» у «${WD.label(ent)}»`};
       const v=WD.value(claim);if(!v)return {ok:false,plan,hops,reason:'пустое значение'};
       const rendered=await WD.render(v,pid);
       hops.push({rel:(PROPS[pid]||{l:pid}).l,label:rendered,qid:v.kind==='entity'?v.id:null,pid});
       if(v.kind==='entity')cur=v.id;
-      else return {ok:true,plan,hops,finalText:rendered,finalQid:null};}
+      else return {ok:true,plan,hops,finalText:rendered,finalQid:null,topic:found[0].label};}
     const map=await WD.get([cur]);const ent=map[cur];
     const extra=await WD.facts(cur,q.type,4);
-    return {ok:true,plan,hops,finalText:WD.label(ent),finalDesc:WD.desc(ent),finalQid:cur,facts:extra.rows};}};
+    return {ok:true,plan,hops,finalText:WD.label(ent),finalDesc:WD.desc(ent),finalQid:cur,facts:extra.rows,topic:WD.label(ent)};}};
 
-/* ═════ ИСТОЧНИКИ (панель) ═════ */
+/* ═════ ИСТОЧНИКИ ═════ */
 const Sources={
   list:[
     {id:'wiki-ru',name:'Википедия RU',icon:'▤',desc:'Полные статьи с разделами: механизм, история, устройство.',state:'idle',lat:0},
@@ -1052,7 +1087,9 @@ const Sources={
     {id:'weather',name:'Open-Meteo',icon:'◐',desc:'Погода и прогноз на 3 дня.',state:'idle',lat:0},
     {id:'rates',name:'ExchangeRate',icon:'◈',desc:'Актуальные курсы валют.',state:'idle',lat:0},
     {id:'translate',name:'MyMemory',icon:'◉',desc:'Перевод фраз.',state:'idle',lat:0}],
-  mark(id,state,lat){const s=this.list.find(x=>x.id===id);if(s){s.state=state;s.lat=lat||0;}UI.renderSources();},
+  _t:null,
+  mark(id,state,lat){const s=this.list.find(x=>x.id===id);if(s){s.state=state;s.lat=lat||0;}
+    clearTimeout(this._t);this._t=setTimeout(()=>{if(window.UI&&UI.renderSources)UI.renderSources();},120);},
   async weather(city){const t0=now();
     const g=await Net.json(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=ru&format=json`);
     if(!g.results||!g.results.length)throw new Error('город не найден');
@@ -1072,18 +1109,28 @@ const Sources={
 /* ═════ КЭШ ═════ */
 const Cache={data:{},
   load(){this.data=DB.get('cache',{});this.prune();},
-  save(){DB.set('cache',this.data);UI.renderCache();},
-  key(q,c){return hash(Lang.norm(q)+'|v9|'+[c.lang,c.depth,c.sections,c.facts,c.rows,c.len,c.tone,c.thresh,c.deep,c.wikidata,c.hop,c.disamb,c.verify,c.cross,c.expand].join(','));},
+  save(){DB.set('cache',this.data);if(window.UI&&UI.renderCache)UI.renderCache();},
+  key(q,c){return hash(Lang.norm(q)+'|v91|'+[c.lang,c.depth,c.sections,c.facts,c.rows,c.len,c.tone,c.thresh,c.deep,c.wikidata,c.hop,c.disamb,c.verify,c.cross,c.expand].join(','));},
   get(k){const e=this.data[k];if(!e)return null;if(now()-e.t>864e5){delete this.data[k];return null;}e.hits=(e.hits||0)+1;return e;},
-  put(k,q,val){this.data[k]={q,t:now(),val,hits:0};const ks=Object.keys(this.data);
-    if(ks.length>120)ks.sort((a,b)=>this.data[a].t-this.data[b].t).slice(0,ks.length-120).forEach(x=>delete this.data[x]);
+  put(k,q,val){this.data[k]={q,t:now(),val:slim(val),hits:0};
+    const ks=Object.keys(this.data);
+    if(ks.length>60)ks.sort((a,b)=>this.data[a].t-this.data[b].t).slice(0,ks.length-60).forEach(x=>delete this.data[x]);
     this.save();},
   prune(hard){let ch=false;const lim=hard?36e5:864e5;
     for(const k in this.data)if(now()-this.data[k].t>lim){delete this.data[k];ch=true;}
-    if(hard){const ks=Object.keys(this.data);if(ks.length>40)ks.sort((a,b)=>this.data[a].t-this.data[b].t).slice(0,ks.length-40).forEach(x=>{delete this.data[x];ch=true;});}
+    const ks=Object.keys(this.data);const cap=hard?25:60;
+    if(ks.length>cap)ks.sort((a,b)=>this.data[a].t-this.data[b].t).slice(0,ks.length-cap).forEach(x=>{delete this.data[x];ch=true;});
     if(ch)DB.set('cache',this.data);},
   clear(){this.data={};this.save();},
   size(){return Object.keys(this.data).length;}};
+/* ИСПРАВЛЕНО: облегчённая копия для хранения — не раздувает localStorage */
+function slim(res){
+  if(!res||typeof res!=='object')return res;
+  const c=Object.assign({},res);
+  if(Array.isArray(c.sources))c.sources=c.sources.map(s=>Object.assign({},s,{text:String(s.text||'').slice(0,2600)}));
+  if(Array.isArray(c.clarify))c.clarify=c.clarify.slice(0,4);
+  delete c._pre;
+  return c;}
 
 /* ═════ ПАМЯТЬ ═════ */
 const Memory={items:[],typeCount:{},
@@ -1092,7 +1139,7 @@ const Memory={items:[],typeCount:{},
   add(text,cat,source){const t=String(text).trim();if(t.length<3)return null;
     if(this.items.some(m=>Lang.norm(m.text)===Lang.norm(t)))return null;
     const m={id:uid('m'),text:t,cat:cat||'fact',source:source||'manual',created:now(),uses:0};
-    this.items.unshift(m);this.save();UI.renderMemory();return m;},
+    this.items.unshift(m);this.save();if(window.UI&&UI.renderMemory)UI.renderMemory();return m;},
   remove(ids){const gone=this.items.filter(m=>ids.indexOf(m.id)>=0);
     this.items=this.items.filter(m=>ids.indexOf(m.id)<0);this.save();UI.renderMemory();
     if(gone.length)Toast.show(gone.length===1?'Запись удалена':`Удалено: ${gone.length}`,'warn',6000,{label:'Отменить',fn:()=>{this.items=gone.concat(this.items);this.save();UI.renderMemory();Toast.show('Восстановлено','ok');}});},
@@ -1106,16 +1153,18 @@ const Memory={items:[],typeCount:{},
       {re:/(?:запомни|запиши)[,:]?\s+(?:что\s+)?(.{5,120})/i,cat:'note',fmt:v=>v.trim()}];
     const out=[];for(const p of pats){const m=text.match(p.re);if(m){const it=this.add(p.fmt(m[1]),p.cat,'auto');if(it)out.push(it);}}return out;},
   relevant(q){const keys=new Set(Lang.keys(q));if(!keys.size)return [];
-    return this.items.map(m=>{const mk=Lang.keys(m.text);let h=0;mk.forEach(k=>{if(keys.has(k))h++;});return {m,score:h/Math.sqrt(mk.length+3)};})
-      .filter(x=>x.score>.15).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>{x.m.uses++;return x.m;});},
+    const hit=this.items.map(m=>{const mk=Lang.keys(m.text);let h=0;mk.forEach(k=>{if(keys.has(k))h++;});return {m,score:h/Math.sqrt(mk.length+3)};})
+      .filter(x=>x.score>.15).sort((a,b)=>b.score-a.score).slice(0,3);
+    if(hit.length){hit.forEach(x=>x.m.uses++);this.save();}
+    return hit.map(x=>x.m);},
   profile(){return this.items.filter(m=>m.cat==='profile'||m.cat==='preference');}};
 
 /* ═════ ДИАЛОГИ ═════ */
 const Chats={list:[],active:null,
   load(){this.list=DB.get('chats',[]);this.active=DB.get('activeChat',null);
-    if(!this.list.length){this.create('Первый диалог',true);this.seedExample();}
+    if(!this.list.length){this.create('Первый диалог',true);this.seedExample();this.save();}
     if(!this.get(this.active))this.active=this.list[0].id;},
-  save(){DB.set('chats',this.list);DB.set('activeChat',this.active);UI.renderChats();UI.chatMeta();},
+  save(){DB.set('chats',this.list);DB.set('activeChat',this.active);if(window.UI&&UI.renderChats){UI.renderChats();UI.chatMeta();}},
   get(id){return this.list.find(c=>c.id===id);},
   cur(){return this.get(this.active)||this.list[0];},
   create(title,quiet){const c={id:uid('c'),title:title||'Новый диалог',titled:!!title&&title!=='Первый диалог',created:now(),updated:now(),messages:[],topic:null,example:false};
@@ -1125,15 +1174,19 @@ const Chats={list:[],active:null,
     const c={id:uid('c'),title:'Пример: почему небо голубое',titled:true,example:true,created:now()-864e5,updated:now()-864e5,topic:'небо',messages:[
       {role:'user',text:'почему небо голубое',t:now()-864e5},
       {role:'bot',t:now()-864e5+4000,kind:'knowledge',conf:.82,ms:1840,query:'почему небо голубое',
-        text:'Небо выглядит голубым из-за рэлеевского рассеяния солнечного света в атмосфере. Молекулы воздуха рассеивают коротковолновую часть спектра значительно сильнее длинноволновую: интенсивность рассеяния обратно пропорциональна четвёртой степени длины волны. Синий и фиолетовый свет рассеивается примерно в 5,5 раза сильнее красного, поэтому со всех направлений к наблюдателю приходит преимущественно голубой свет. Фиолетовый рассеивается ещё сильнее, но его меньше в солнечном спектре и глаз к нему менее чувствителен, поэтому небо воспринимается голубым, а не фиолетовым. [1]',
-        sources:[{n:1,title:'Рэлеевское рассеяние',section:'Физическая природа',url:'https://ru.wikipedia.org/wiki/Рэлеевское_рассеяние',lang:'ru'}],
-        trace:[{title:'Понял вопрос',detail:'тип: причина · тема: «небо голубое»'},{title:'Выбрал смысл',detail:'Рэлеевское рассеяние'},{title:'Разделы статьи',detail:'Физическая природа · Цвет неба'},{title:'Отобрал факты',detail:'4 предложения · 82%'}]}];
-    };
+        text:'Небо выглядит голубым из-за рэлеевского рассеяния солнечного света в атмосфере. Молекулы воздуха рассеивают коротковолновую часть спектра значительно сильнее длинноволновую: интенсивность рассеяния обратно пропорциональна четвёртой степени длины волны. Синий свет рассеивается примерно в 5,5 раза сильнее красного, поэтому со всех направлений к наблюдателю приходит преимущественно голубой свет. Фиолетовый рассеивается ещё сильнее, но его меньше в солнечном спектре и глаз к нему менее чувствителен. [1]',
+        sources:[{n:1,title:'Рэлеевское рассеяние',section:'Физическая природа',url:'https://ru.wikipedia.org/wiki/Рэлеевское_рассеяние',lang:'ru',
+          text:'Рэлеевское рассеяние — упругое рассеяние света частицами, размер которых много меньше длины волны. Интенсивность рассеяния обратно пропорциональна четвёртой степени длины волны. Небо выглядит голубым из-за рэлеевского рассеяния солнечного света в атмосфере. Молекулы воздуха рассеивают коротковолновую часть спектра значительно сильнее длинноволновую: интенсивность рассеяния обратно пропорциональна четвёртой степени длины волны. Синий свет рассеивается примерно в 5,5 раза сильнее красного, поэтому со всех направлений к наблюдателю приходит преимущественно голубой свет. Фиолетовый рассеивается ещё сильнее, но его меньше в солнечном спектре и глаз к нему менее чувствителен.',
+          sentences:['Небо выглядит голубым из-за рэлеевского рассеяния солнечного света в атмосфере.','Молекулы воздуха рассеивают коротковолновую часть спектра значительно сильнее длинноволновую: интенсивность рассеяния обратно пропорциональна четвёртой степени длины волны.','Синий свет рассеивается примерно в 5,5 раза сильнее красного, поэтому со всех направлений к наблюдателю приходит преимущественно голубой свет.','Фиолетовый рассеивается ещё сильнее, но его меньше в солнечном спектре и глаз к нему менее чувствителен.']}],
+        verified:{ok:4,total:4},
+        trace:[{title:'Понял вопрос',detail:'тип: причина · тема: «небо голубое»'},{title:'Выбрал смысл',detail:'Рэлеевское рассеяние'},{title:'Разделы статьи',detail:'Физическая природа'},{title:'Отобрал факты',detail:'4 предложения · 82%'}]}]};
     this.list.push(c);},
   push(role,msg){const c=this.cur();if(!c)return;
-    c.messages.push(Object.assign({role,t:now()},msg));c.updated=now();
-    if(role==='user'&&!c.titled){c.title=msg.text.slice(0,48)+(msg.text.length>48?'…':'');c.titled=true;}
-    if(c.messages.length>120)c.messages=c.messages.slice(-120);
+    const payload=Object.assign({role,t:now()},msg);
+    if(payload.sources)payload.sources=payload.sources.map(s=>Object.assign({},s,{text:String(s.text||'').slice(0,2600)}));
+    c.messages.push(payload);c.updated=now();
+    if(role==='user'&&!c.titled){c.title=String(msg.text).slice(0,48)+(String(msg.text).length>48?'…':'');c.titled=true;}
+    if(c.messages.length>80)c.messages=c.messages.slice(-80);
     this.save();},
   remove(ids){const gone=this.list.filter(c=>ids.indexOf(c.id)>=0);
     this.list=this.list.filter(c=>ids.indexOf(c.id)<0);
@@ -1142,15 +1195,15 @@ const Chats={list:[],active:null,
     this.save();UI.renderThread();
     Toast.show(gone.length===1?'Диалог удалён':`Удалено: ${gone.length}`,'warn',6000,{label:'Отменить',fn:()=>{this.list=gone.concat(this.list);this.save();UI.renderThread();Toast.show('Восстановлено','ok');}});},
   lastTopic(){const c=this.cur();return c?c.topic:null;},
-  setTopic(t){const c=this.cur();if(c){c.topic=t;DB.set('chats',this.list);}}};
+  setTopic(t){const c=this.cur();if(c&&t){c.topic=String(t).slice(0,60);DB.set('chats',this.list);}}};
 
 /* ═════ ДВИЖОК ═════ */
 const Reasoner={
-  cfg:null,trace:[],forced:null,abort:false,
+  cfg:null,trace:[],forced:null,abort:false,_pre:null,
   defaults(){return{depth:3,sections:2,facts:4,rows:6,thresh:.3,type:14,len:'balanced',tone:'neutral',lang:'ru',
     deep:true,wikidata:true,hop:true,disamb:true,verify:true,cross:true,trace:true,cache:true,expand:true,follow:true};},
   step(t,d){this.trace.push({title:t,detail:d});},
-  reset(){this.trace=[];this.abort=false;},
+  reset(){this.trace=[];this.abort=false;this._pre=null;},
   scoreSent(s,q,type,idx){
     const st=Lang.keys(s),set=new Set(st);let cov=0;q.keys.forEach(k=>{if(set.has(k))cov++;});
     let sc=(cov/Math.sqrt(st.length+5))*3;
@@ -1168,7 +1221,7 @@ const Reasoner={
     const cands=[];
     arts.forEach((a,ai)=>{Lang.sents(a.text).forEach((s,si)=>{
       const sc=this.scoreSent(s,q,q.type,si)-ai*.18;if(sc<=0)return;
-      cands.push({s:s.replace(/\s+/g,' ').trim(),ai,si,sc,set:new Set(Lang.keys(s)),section:a.section});});});
+      cands.push({s:flat(s),ai,si,sc,set:new Set(Lang.keys(s)),section:a.section});});});
     if(!cands.length)return null;
     cands.sort((a,b)=>b.sc-a.sc);
     const want=cfg.len==='brief'?Math.min(2,cfg.facts):cfg.len==='deep'?Math.min(8,cfg.facts+2):cfg.facts;
@@ -1179,10 +1232,20 @@ const Reasoner={
     pick.sort((a,b)=>a.ai-b.ai||a.si-b.si);
     const used=uniq(pick.map(p=>p.ai)),map=new Map();used.forEach((ai,i)=>map.set(ai,i+1));
     const body=pick.map(p=>p.s+(cfg.trace?` [${map.get(p.ai)}]`:'')).join(' ');
-    const sources=used.map((ai,i)=>({n:i+1,title:arts[ai].title,section:arts[ai].section,url:arts[ai].url,lang:arts[ai].lang,
-      text:arts[ai].text.slice(0,9000),sentences:pick.filter(p=>p.ai===ai).map(p=>p.s)}));
-    const verified={ok:pick.length,total:pick.length};
-    return {body,sources,conf:clamp(cands[0].sc/4.2+(pick.length/Math.max(1,want))*.14,0,1),picked:pick.length,verified};},
+    /* ИСПРАВЛЕНО: окно вокруг выбранных предложений — подсветка всегда работает, payload nhỏ */
+    const sources=used.map((ai,i)=>{
+      const a=arts[ai];const sents=pick.filter(p=>p.ai===ai).map(p=>p.s);
+      const norm=flat(a.text);
+      let lo=Infinity,hi=-Infinity;
+      sents.forEach(s=>{const k=norm.indexOf(s);if(k>=0){lo=Math.min(lo,k);hi=Math.max(hi,k+s.length);}});
+      let windowText;
+      if(lo===Infinity)windowText=norm.slice(0,2000);
+      else windowText=(lo>260?'…':'')+norm.slice(Math.max(0,lo-260),Math.min(norm.length,hi+260))+(hi+260<norm.length?'…':'');
+      return {n:i+1,title:a.title,section:a.section,url:a.url,lang:a.lang,text:windowText.slice(0,2600),sentences:sents};});
+    /* ИСПРАВЛЕНО: реальная проверка, а не ok=total по построению */
+    const okCount=pick.filter(p=>flat(arts[p.ai].text).indexOf(p.s)>=0).length;
+    return {body,sources,conf:clamp(cands[0].sc/4.2+(pick.length/Math.max(1,want))*.14,0,1),
+      picked:pick.length,verified:{ok:okCount,total:pick.length}};},
   wrap(text,q,conf){
     const t=this.cfg.tone;const nm=(Memory.profile().find(m=>/Имя пользователя/.test(m.text))||{}).text;
     const name=nm?nm.split(': ')[1]:null;let lead='';
@@ -1192,12 +1255,12 @@ const Reasoner={
     else lead=name?`${name}, по существу:`:'';
     if(conf<this.cfg.thresh)lead=(t==='sharp'?'':'Уверенность невысокая. ')+(lead||'Нашёл только косвенные данные:');
     return lead?lead+'\n\n'+text:text;},
-  follow(q,arts){if(!this.cfg.follow)return [];const t=q.topic,out=[];
+  follow(q,pages){if(!this.cfg.follow)return [];const t=q.topic,out=[];
     if(q.type==='definition')out.push(`Как работает ${t}?`,`Где применяется ${t}?`);
     else if(q.type==='person')out.push(`Чем известен ${t}?`,`Когда жил ${t}?`);
     else if(q.type==='reason')out.push(`Что такое ${t}?`,`Какие ещё причины?`);
     else out.push(`Что такое ${t}?`,`Почему это важно?`);
-    if(arts&&arts[1])out.push('Что такое '+arts[1].title+'?');
+    if(pages&&pages[1])out.push('Что такое '+pages[1].title+'?');
     return out.slice(0,3);},
   async local(q){
     if(q.type==='calc'){const expr=q.raw.replace(/^(посчитай|сколько будет|вычисли|реши)\s*/i,'').replace(/[?=]+$/,'').trim();
@@ -1236,7 +1299,7 @@ const Reasoner={
         }catch(e){this.step('Перевод недоступен',e.message);}}
       return {text:'Напиши так: «переведи доброе утро на английский».',conf:.2,sources:[],kind:'translate'};}
     return null;},
-  async crossCheck(ent,page,qid){
+  async crossCheck(ent,page){
     const out=[];if(!ent||!ent.claims)return out;
     const txt=page?String(page.text).slice(0,20000):'';
     const num=s=>{const m=String(s).replace(/\s/g,'').replace(',','.').match(/[\d.]+/);return m?parseFloat(m[0]):NaN;};
@@ -1249,15 +1312,13 @@ const Reasoner={
           out.push({label:'Население',a:Calc.fmt(Math.round(v.amount))+' чел. (Wikidata)',b:Calc.fmt(Math.round(n))+' чел. (статья)'});}}
     if(this.cfg.cross&&page&&ent.sitelinks&&ent.sitelinks.enwiki&&ent.sitelinks.ruwiki){
       const ruYears=(String(page.text).slice(0,700).match(/\b(1[0-9]{3}|20[0-9]{2})\b/g)||[]).slice(0,4);
-      if(ruYears.length){
-        try{const en=await Wiki.lead(ent.sitelinks.enwiki.title,'en');
-          if(en){const enYears=(en.text.slice(0,700).match(/\b(1[0-9]{3}|20[0-9]{2})\b/g)||[]).slice(0,4);
-            if(enYears.length){const common=ruYears.filter(y=>enYears.indexOf(y)>=0);
-              if(!common.length)out.push({label:'Годы во вступлении',a:'RU: '+ruYears.join(', '),b:'EN: '+enYears.join(', ')});}}
-        }catch(e){}}}
+      if(ruYears.length){try{const en=await Wiki.lead(ent.sitelinks.enwiki.title,'en');
+        if(en){const enYears=(en.text.slice(0,700).match(/\b(1[0-9]{3}|20[0-9]{2})\b/g)||[]).slice(0,4);
+          if(enYears.length&&!ruYears.some(y=>enYears.indexOf(y)>=0))
+            out.push({label:'Годы во вступлении',a:'RU: '+ruYears.join(', '),b:'EN: '+enYears.join(', ')});}}catch(e){}}}
     return out;},
   async answer(input){
-    this.reset();const c=this.cfg,t0=now();let text=input.trim();
+    this.reset();const c=this.cfg,t0=now();let text=String(input).trim();
     const last=Chats.lastTopic();
     if(/^(а\s+)?(он|она|оно|они|это|этот|эта)\b/i.test(text)&&last){
       const b=text;text=text.replace(/^(а\s+)?(он|она|оно|они|это|этот|эта)\s*/i,last+' ');
@@ -1278,18 +1339,18 @@ const Reasoner={
       const nm=(Memory.profile().find(m=>/Имя пользователя/.test(m.text))||{}).text;
       return {text:(nm?nm.split(': ')[1]+', п':'П')+'ривет.\n\nЗадавай вопрос — выберу нужный смысл, прочитаю подходящие разделы статей, возьму точные факты из Wikidata и проверю каждое предложение источником.',conf:1,sources:[],kind:'chat',ms:now()-t0,trace:this.trace.slice(),q};}
     if(/(спасибо|благодарю)/i.test(text))return {text:'Пожалуйста. Если ответ был точным — отметь «Точно», я закреплю тему.',conf:1,sources:[],kind:'chat',ms:now()-t0,trace:this.trace.slice(),q};
-    if(/(что ты умеешь|твои возможности|как ты работаешь)/i.test(text)){
-      return {text:'### Как я работаю\n\n1. **Понимаю вопрос** — тип: определение, причина, место, дата, величина, сравнение.\n2. **Выбираю смысл** — если название неоднозначно, спрашиваю.\n3. **Читаю разделы** — не вступление, а «Механизм», «История», «Устройство» под тип вопроса.\n4. **Беру точные факты** — даты и числа из Wikidata, а не из прозы.\n5. **Проверяю** — каждое предложение подтверждено фрагментом статьи.\n\nВсё видно в **трассировке**. Настройки — в разделе **Мышление**.',conf:1,sources:[],kind:'chat',ms:now()-t0,trace:this.trace.slice(),q};}
+    if(/(что ты умеешь|твои возможности|как ты работаешь)/i.test(text))
+      return {text:'### Как я работаю\n\n1. **Понимаю вопрос** — тип: определение, причина, место, дата, величина, сравнение.\n2. **Выбираю смысл** — если название неоднозначно, спрашиваю.\n3. **Читаю разделы** — «Механизм», «История», «Устройство» под тип вопроса.\n4. **Беру точные факты** — даты и числа из Wikidata.\n5. **Проверяю** — каждое предложение сверено с текстом статьи.\n\nВсё видно в **трассировке**. Настройки — в разделе **Мышление**.',conf:1,sources:[],kind:'chat',ms:now()-t0,trace:this.trace.slice(),q};
     if(!navigator.onLine){this.step('Нет сети','работаю на кэше');
       const hit=Cache.get(Cache.key(text,c));
       if(hit)return Object.assign({},hit.val,{ms:now()-t0,trace:this.trace.slice(),q,fromCache:true});
       return {text:'Сейчас нет подключения, а в кэше этого ответа нет.\n\nБез сети умею: считать (`/calc 12*8`), время (`/time`) и память (`/memory`).',conf:.1,sources:[],kind:'offline',ms:now()-t0,trace:this.trace.slice(),q};}
-    if(c.cache){const hit=Cache.get(Cache.key(text,c));
+    const forced=this.forced;this.forced=null;
+    if(c.cache&&!forced){const hit=Cache.get(Cache.key(text,c));
       if(hit){this.step('Нашёл в кэше',new Date(hit.t).toLocaleTimeString('ru-RU'));Cache.save();
         return Object.assign({},hit.val,{ms:now()-t0,trace:this.trace.slice(),q,fromCache:true});}}
-    /* цепочка вывода */
-    if(c.hop){
-      const hop=await Hop.run(text,q,c).catch(()=>null);
+    if(c.hop&&!forced){
+      const hop=await Hop.run(text,q).catch(()=>null);
       if(hop&&hop.ok){
         this.step('Цепочка пройдена',hop.hops.map(h=>h.label).join(' → '));
         let body=`**${hop.finalText}**`;
@@ -1298,21 +1359,17 @@ const Reasoner={
         const src=hop.finalQid?[{n:1,title:'Wikidata · '+hop.finalText,url:'https://www.wikidata.org/wiki/'+hop.finalQid,lang:'ru'}]:[];
         const res={text:body,conf:.92,sources:src,kind:'hop',hops:hop.hops,facts:hop.facts||[],ms:now()-t0,trace:this.trace.slice(),q,
           follow:c.follow?[`Что такое ${hop.finalText}?`,`Население ${hop.finalText}`]:[]};
-        Chats.setTopic(hop.finalText);
+        Chats.setTopic(hop.topic||q.topic);
         if(c.cache)Cache.put(Cache.key(text,c),text,res);
         return res;}
       if(hop&&!hop.ok&&hop.plan.chain.length>1)this.step('Цепочка оборвалась',hop.reason);}
-    /* выбор смысла */
-    const lang=c.lang==='en'?'en':'ru';
-    const forced=this.forced;this.forced=null;
     const sense=await Sense.resolve(q.topic,q,c,last,forced);
     if(sense.status==='clarify'){
       this.step('Смысл неоднозначен',sense.options.map(o=>o.label).join(' / '));
       return {text:`«${q.topic}» может означать разное. Уточни, что имеешь в виду:`,conf:.4,sources:[],kind:'clarify',
         clarify:sense.options,ms:now()-t0,trace:this.trace.slice(),q};}
-    let pick=sense.status==='ok'?sense.pick:null;
+    const pick=sense.status==='ok'?sense.pick:null;
     if(pick)this.step('Выбрал смысл',`${pick.label}${pick.desc?' — '+pick.desc.slice(0,70):''}`);
-    /* поиск статей */
     const langs=c.lang==='auto'?['ru','en']:c.lang==='en'?['en','ru']:['ru','en'];
     let results=[],L=langs[0];
     const queries=[];
@@ -1343,8 +1400,7 @@ const Reasoner={
           if(c.cache)Cache.put(Cache.key(text,c),text,res);return res;}}
       this.step('Ничего не найдено','');
       return {text:`Не нашёл надёжных данных по запросу «${q.topic}».\n\nЧто поможет:\n- переформулировать конкретнее\n- проверить написание\n- разбить вопрос на части\n\nВыдумывать не буду.`,conf:.05,sources:[],kind:'none',ms:now()-t0,trace:this.trace.slice(),q};}
-    /* чтение статей и разделов */
-    const arts=[];const pages=[];
+    const arts=[],pages=[];
     for(const r of results.slice(0,c.depth)){
       if(this.abort)break;
       try{
@@ -1352,23 +1408,21 @@ const Reasoner={
         this._pre=null;
         if(!p)continue;
         if(p.disambig){this.step('Страница значений',p.title);
-          if(c.disamb){const alts=Wiki.sections(p.text).slice(0,1);
-            const opts=(await Sense.candidates(q.topic,q,L)).slice(0,4);
+          if(c.disamb){const opts=(await Sense.candidates(q.topic,q,L)).slice(0,4);
             if(opts.length>1)return {text:`«${q.topic}» — страница значений. Уточни:`,conf:.4,sources:[],kind:'clarify',clarify:opts,ms:now()-t0,trace:this.trace.slice(),q};}
           continue;}
         pages.push(p);
-        const secs=c.deep?Wiki.pickSections(p,q,c):[{title:'Вступление',text:p.text.slice(0,4000),score:1}];
+        const secs=c.deep?Wiki.pickSections(p,q,c):[{title:'Вступление',text:flat(p.text).slice(0,4000),score:1}];
         this.step('Разделы статьи',`${p.title}: ${secs.map(s=>s.title).join(' · ').slice(0,90)}`);
         secs.forEach(s=>arts.push({title:p.title,section:s.title,text:s.text,url:p.url,lang:p.lang}));
       }catch(e){this.step('Статья недоступна',r.title);}
       if(arts.length>=c.depth*c.sections)break;}
-    /* факты Wikidata */
     let facts=[],ent=null,conflicts=[];
     if(c.wikidata&&pick&&pick.qid){
       const f=await WD.facts(pick.qid,q.type,c.rows);
       facts=f.rows;ent=f.ent;
       if(facts.length)this.step('Факты Wikidata',facts.map(r=>r.label).join(', ').slice(0,100));
-      if(c.verify)conflicts=await this.crossCheck(ent,pages[0],pick.qid).catch(()=>[]);
+      if(c.verify)conflicts=await this.crossCheck(ent,pages[0]).catch(()=>[]);
       if(conflicts.length)this.step('Нашёл расхождение',conflicts.map(x=>x.label).join(', '));}
     if(!arts.length){
       if(facts.length){const res={text:`Прочитать статью не удалось, но точные факты есть: **${pick?pick.label:q.topic}**.`,conf:.5,
@@ -1379,6 +1433,7 @@ const Reasoner={
     if(!comp)return {text:`Прямого ответа на «${q.raw}» в статьях нет.\n\nБлижайшая тема: **${arts[0].title}**.`,conf:.2,
       sources:[{n:1,title:arts[0].title,url:arts[0].url,lang:arts[0].lang}],kind:'partial',ms:now()-t0,trace:this.trace.slice(),q};
     this.step('Отобрал факты',`${comp.picked} предложений из ${arts.length} разделов · ${(comp.conf*100).toFixed(0)}%`);
+    this.step('Проверка источником',`${comp.verified.ok}/${comp.verified.total} предложений найдены дословно`);
     let body=comp.body;
     if(q.type==='definition'){const f=Lang.sents(arts[0].text)[0];if(f&&body.indexOf(f.slice(0,30))<0)body=f+' '+body;}
     if(mem.length&&c.tone!=='sharp')body+=`\n\n> Из памяти: ${mem[0].text}`;
@@ -1390,13 +1445,68 @@ const Reasoner={
     Chats.setTopic(q.topic);
     return res;}};
 
+/* ═════ САМОПРОВЕРКА ═════ */
+const Tests={
+  cases:[
+    ['Калькулятор: приоритет',()=>Calc.eval('2+2*2')===6],
+    ['Калькулятор: скобки',()=>Calc.eval('(2+2)*2')===8],
+    ['Калькулятор: степень',()=>Calc.eval('2^10')===1024],
+    ['Калькулятор: процент от',()=>Math.abs(Calc.eval('15% от 2400')-360)<1e-9],
+    ['Калькулятор: деление на 0',()=>Calc.eval('5/0')===null],
+    ['Калькулятор: мусор',()=>Calc.eval('2+abc')===null],
+    ['Формат: дробь не рвётся',()=>Calc.fmt(1234.5678)==='1 234.5678'],
+    ['Формат: целое группируется',()=>Calc.fmt(1994000)==='1 994 000'],
+    ['Формат: отрицательное',()=>Calc.fmt(-12345)==='-12 345'],
+    ['Стеммер: программировании',()=>Lang.stem('программировании')===Lang.stem('программирование')],
+    ['Стеммер: искусственного',()=>Lang.stem('искусственного')===Lang.stem('искусственный')],
+    ['Тип: причина',()=>QA.analyze('почему небо голубое').type==='reason'],
+    ['Тип: определение',()=>QA.analyze('что такое фотосинтез').type==='definition'],
+    ['Тип: персона',()=>QA.analyze('кто такой Никола Тесла').type==='person'],
+    ['Тип: вычисление',()=>QA.analyze('сколько будет 2+2').type==='calc'],
+    ['Тема очищена',()=>QA.analyze('что такое квантовая запутанность').topic==='квантовая запутанность'],
+    ['Дата: точность год',()=>WD.fmtTime({time:'+1067-01-01T00:00:00Z',precision:9})==='1067 год'],
+    ['Дата: точность день',()=>WD.fmtTime({time:'+1856-07-10T00:00:00Z',precision:11})==='10 июля 1856'],
+    ['Дата: точность месяц',()=>WD.fmtTime({time:'+1856-07-01T00:00:00Z',precision:10})==='июля 1856'],
+    ['Дата: до н. э.',()=>/до н\. э\./.test(WD.fmtTime({time:'-0500-01-01T00:00:00Z',precision:9}))],
+    ['Площадь: м² → км²',()=>WD.fmtQty({amount:207600000000,unit:'Q25343'},'P2046','м²')==='207 600 км²'],
+    ['Площадь: гектары',()=>WD.fmtQty({amount:100000,unit:'Q81294'},'P2046','га')==='1 000 км²'],
+    ['Население: единицы',()=>WD.fmtQty({amount:1994000,unit:'Q199'},'P1082','')==='1 994 000 чел.'],
+    ['Цепочка: разбор вложенный',()=>{const p=Hop.parse('столица страны где родился Тесла');return p&&p.chain.join(',')==='P19,P17,P36'&&/тесла/i.test(p.entity);}],
+    ['Цепочка: падеж «страны»',()=>{const p=Hop.parse('столица страны Беларусь');return p&&p.chain.indexOf('P17')>=0;}],
+    ['Цепочка: население Минска',()=>{const p=Hop.parse('население Минска');return p&&p.chain.join(',')==='P1082'&&/минска/i.test(p.entity);}],
+    ['Разделы: заголовки',()=>{const s=Wiki.sections('Вступление текст здесь достаточно длинный чтобы пройти фильтр.\n== История ==\nТекст раздела истории тоже достаточно длинный для фильтра.');return s.length===2&&s[1].title==='История';}],
+    ['Разделы: мусор отброшен',()=>{const s=Wiki.sections('Текст вступления достаточно длинный для прохождения фильтра длины.\n== Примечания ==\nМного текста примечаний который не должен попасть в ответ движка.');return s.length===1;}],
+    ['Выбор раздела под причину',()=>{const page={text:'Краткое вступление о небе и его виде в течение дня и ночи.\n== Цвет неба ==\nНебо голубое потому что молекулы воздуха рассеивают коротковолновый свет сильнее длинноволнового из-за рэлеевского рассеяния в атмосфере земли.'};
+      const s=Wiki.pickSections(page,QA.analyze('почему небо голубое'),{sections:1});return /Цвет неба/.test(s[0].title);}],
+    ['Markdown: XSS экранирован',()=>!/\<img/i.test(md('<img src=x onerror=alert(1)>'))],
+    ['Кэш-ключ зависит от тона',()=>{const a=Object.assign(Reasoner.defaults(),{tone:'neutral'}),b=Object.assign(Reasoner.defaults(),{tone:'sharp'});return Cache.key('тест',a)!==Cache.key('тест',b);}],
+    ['Кэш-ключ зависит от порога',()=>{const a=Object.assign(Reasoner.defaults(),{thresh:.2}),b=Object.assign(Reasoner.defaults(),{thresh:.6});return Cache.key('тест',a)!==Cache.key('тест',b);}],
+    ['Slim ограничивает текст',()=>{const s=slim({sources:[{text:'x'.repeat(9000)}]});return s.sources[0].text.length<=2600;}]
+  ],
+  run(){
+    const box=$('testBox');box.style.display='block';box.innerHTML='';
+    let pass=0;
+    this.cases.forEach(([name,fn],i)=>{
+      let ok=false,err='';
+      try{ok=!!fn();}catch(e){err=e.message;}
+      if(ok)pass++;
+      box.appendChild(el('div','testrow '+(ok?'pass':'fail'),
+        `<span class="ts">${ok?'✓':'✕'}</span><span class="tn">${esc(name)}${err?`<span class="td">${esc(err)}</span>`:''}</span>`));
+    });
+    const total=this.cases.length;
+    $('testStats').innerHTML=[['Пройдено',pass],['Всего',total],['Провалено',total-pass],['Статус',pass===total?'OK':'FAIL']]
+      .map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+    Sound.play(pass===total?'done':'err');
+    Toast.show(pass===total?`Все ${total} тестов пройдены`:`Провалено: ${total-pass}`,pass===total?'ok':'err',4000);
+    return {pass,total};}};
+
 /* ═════ ИНТЕРФЕЙС ═════ */
 const UI={
-  busy:false,memSel:new Set(),chSel:new Set(),
+  busy:false,_gen:0,memSel:new Set(),chSel:new Set(),
   memFilter:{q:'',cat:'all',sort:'recent'},chFilter:{q:'',sort:'recent'},
   memViews:[],chViews:[],voted:new Set(),tts:false,_rec:null,
   init(){
-    $('brandLogo').outerHTML=LOGO({pulse:true,cls:'brandlogo',style:'width:38px;height:38px;color:var(--ink)'});
+    $('brandLogo').outerHTML=LOGO({pulse:true,style:'width:38px;height:38px;color:var(--ink)'});
     $('heroLogo').outerHTML=LOGO({pulse:true,style:'width:132px;height:132px;margin:0 auto 20px;color:var(--ink)'});
     $('obLogo').outerHTML=LOGO({pulse:true,style:'width:76px;height:76px;margin:0 auto 14px;color:var(--ink)'});
     Reasoner.cfg=Object.assign(Reasoner.defaults(),DB.get('cfg',{}));
@@ -1405,10 +1515,10 @@ const UI={
     const th=DB.get('theme',null)||(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.colorScheme==='dark'?'ink':'paper');
     document.documentElement.setAttribute('data-theme',th);
     this.memViews=DB.get('memViews',[]);this.chViews=DB.get('chViews',[]);
-    this.bind();this.syncCfg();this.syncToggles();this.syncModes();
+    this.bind();this.syncCfg();this.syncToggles();this.syncModes();this.syncSend();
     this.renderThread();this.renderChats();this.renderMemory();this.renderSources();this.renderCache();this.renderMind();this.renderSys();this.renderViews();this.renderPresets();
     this.netState();
-    if(!DB.get('ob9',false))this.onboard();
+    if(!DB.get('ob91',false))this.onboard();
     window.addEventListener('online',()=>{this.netState();Toast.show('Сеть вернулась','ok',2000);});
     window.addEventListener('offline',()=>{this.netState();Toast.show('Офлайн — считаю и вспоминаю локально','warn',3000);});
     setInterval(()=>Cache.prune(),300000);},
@@ -1422,7 +1532,8 @@ const UI={
       document.documentElement.setAttribute('data-theme',n);DB.set('theme',n);this.syncToggles();Sound.play('tick');
       const m=document.querySelector('meta[name=theme-color]');if(m)m.content=n==='ink'?'#0D2734':'#F2EFE6';
       Toast.show(n==='ink'?'Тема: чернила':'Тема: бумага','info',1500);};
-    $('sendBtn').onclick=()=>{if(this.busy){Reasoner.abort=true;this.busy=false;this.syncSend();Toast.show('Остановлено','warn',1500);}else this.send();};
+    /* ИСПРАВЛЕНО: остановка через поколение запроса, без гонки двух send */
+    $('sendBtn').onclick=()=>{if(this.busy)this.stop();else this.send();};
     $('input').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();this.send();}});
     $('micBtn').onclick=()=>this.voice();
     $('downBtn').onclick=()=>this.scroll(true);
@@ -1448,6 +1559,7 @@ const UI={
     $('cfgExport').onclick=()=>{this.dl(JSON.stringify(Reasoner.cfg,null,2),'gmone-mind.json','application/json');Toast.show('Настройки выгружены','ok');};
     $('pvRun').onclick=()=>this.preview();
     $('pvQ').addEventListener('keydown',e=>{if(e.key==='Enter')this.preview();});
+    $('runTests').onclick=()=>Tests.run();
     $('chSearch').addEventListener('input',this.deb(()=>{this.chFilter.q=$('chSearch').value.trim();this.renderChats();},170));
     $('chSort').onchange=()=>{this.chFilter.sort=$('chSort').value;this.renderChats();};
     $('chNew').onclick=()=>Chats.create();
@@ -1460,11 +1572,11 @@ const UI={
     $('chViews').onchange=()=>{const v=this.chViews[+$('chViews').value];if(!v)return;this.chFilter=Object.assign({},v.f);$('chSearch').value=v.f.q;$('chSort').value=v.f.sort;this.renderChats();};
     $('memSearch').addEventListener('input',this.deb(()=>{this.memFilter.q=$('memSearch').value.trim();this.renderMemory();},170));
     $('memSort').onchange=()=>{this.memFilter.sort=$('memSort').value;this.renderMemory();};
-    $('memAdd').onclick=()=>{$('mmText').value='';$('memModal').classList.add('on');setTimeout(()=>$('mmText').focus(),70);};
-    $('mmCancel').onclick=()=>$('memModal').classList.remove('on');
-    $('memModal').onclick=e=>{if(e.target===$('memModal'))$('memModal').classList.remove('on');};
+    $('memAdd').onclick=()=>{$('mmText').value='';$('memModal').classList.add('on');Focus.push($('memModal'));setTimeout(()=>$('mmText').focus(),70);};
+    $('mmCancel').onclick=()=>{$('memModal').classList.remove('on');Focus.pop();};
+    $('memModal').onclick=e=>{if(e.target===$('memModal')){$('memModal').classList.remove('on');Focus.pop();}};
     $('mmSave').onclick=()=>{const t=$('mmText').value.trim();if(t.length<3){Toast.show('Слишком коротко','warn');return;}
-      const m=Memory.add(t,$('mmCat').value,'manual');$('memModal').classList.remove('on');
+      const m=Memory.add(t,$('mmCat').value,'manual');$('memModal').classList.remove('on');Focus.pop();
       Toast.show(m?'Записано в память':'Такая запись уже есть',m?'ok':'info');if(m)Sound.play('done');};
     $('memSelAll').onclick=()=>{const l=this.memFiltered();if(this.memSel.size===l.length)this.memSel.clear();else l.forEach(m=>this.memSel.add(m.id));this.renderMemory();};
     $('memBulkCancel').onclick=()=>{this.memSel.clear();this.renderMemory();};
@@ -1478,27 +1590,29 @@ const UI={
     $('cacheList').addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;const k=b.dataset.ck;
       if(b.dataset.act==='del'){delete Cache.data[k];Cache.save();Toast.show('Запись удалена','ok');}
       else{const en=Cache.data[k];if(en){$('input').value=en.q;this.go('chat');$('input').focus();}}});
-    $('expAll').onclick=()=>{this.dl(JSON.stringify({app:'GmOne',v:9,cfg:Reasoner.cfg,memory:Memory.items,cache:Cache.data,chats:Chats.list},null,2),'gmone-data.json','application/json');Toast.show('Данные выгружены','ok');};
+    $('expAll').onclick=()=>{this.dl(JSON.stringify({app:'GmOne',v:9.1,cfg:Reasoner.cfg,memory:Memory.items,cache:Cache.data,chats:Chats.list},null,2),'gmone-data.json','application/json');Toast.show('Данные выгружены','ok');};
     $('impAll').onclick=()=>$('impFile').click();
     $('impFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';
       try{const d=JSON.parse(await f.text());
         if(!await Modal.confirm({icon:'⬆',title:'Загрузить копию?',text:`Диалогов: ${(d.chats||[]).length}, записей: ${(d.memory||[]).length}.`,ok:'Загрузить'}))return;
-        if(d.chats)d.chats.forEach(c=>{if(!Chats.get(c.id))Chats.list.push(c);});
-        if(d.memory)d.memory.forEach(m=>{if(!Memory.items.some(x=>x.id===m.id))Memory.items.push(m);});
+        if(Array.isArray(d.chats))d.chats.forEach(c=>{if(c&&c.id&&!Chats.get(c.id))Chats.list.push(Object.assign({messages:[]},c));});
+        if(Array.isArray(d.memory))d.memory.forEach(m=>{if(m&&m.id&&!Memory.items.some(x=>x.id===m.id))Memory.items.push(m);});
         if(d.cfg){Reasoner.cfg=Object.assign(Reasoner.defaults(),d.cfg);DB.set('cfg',Reasoner.cfg);this.syncCfg();this.syncModes();}
         Chats.save();Memory.save();this.renderThread();this.renderMemory();this.renderSys();Sound.play('done');Toast.show('Копия загружена','ok');
       }catch(err){Toast.show('Не удалось прочитать файл','err');}};
     $('expChat').onclick=()=>this.exportChat();
     $('wipeAll').onclick=async()=>{if(!await Modal.confirm({icon:'⚠',title:'Стереть всё?',text:'Диалоги, память, кэш и настройки будут удалены.',ok:'Стереть',danger:true}))return;
-      ['cfg','memory','cache','chats','activeChat','memViews','chViews','ob9','typeCount'].forEach(k=>DB.del(k));location.reload();};
+      ['cfg','memory','cache','chats','activeChat','memViews','chViews','ob91','typeCount'].forEach(k=>DB.del(k));location.reload();};
     $('drClose').onclick=()=>this.closeDr();$('drScrim').onclick=()=>this.closeDr();
     $('modOk').onclick=()=>Modal.close($('modInputRow').style.display==='none'?true:($('modInput').value.trim()||true));
     $('modCancel').onclick=()=>Modal.close(null);
     $('modal').onclick=e=>{if(e.target===$('modal'))Modal.close(null);};
     $('modInput').onkeydown=e=>{if(e.key==='Enter')$('modOk').click();};
     document.addEventListener('keydown',e=>{
+      Focus.trap(e);
       if(e.key==='Escape'){if($('modal').classList.contains('on'))return Modal.close(null);
-        if($('memModal').classList.contains('on'))return $('memModal').classList.remove('on');
+        if($('memModal').classList.contains('on')){$('memModal').classList.remove('on');return Focus.pop();}
+        if($('onboard').classList.contains('on')){$('onboard').classList.remove('on');DB.set('ob91',true);return Focus.pop();}
         if($('drawer').classList.contains('on'))return this.closeDr();}
       if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();this.go('chats');setTimeout(()=>$('chSearch').focus(),80);}
       if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='n'){e.preventDefault();Chats.create();}
@@ -1506,7 +1620,8 @@ const UI={
     $('mNet').onclick=()=>this.go('system');$('mCache').onclick=()=>this.go('system');
     $('mCtx').onclick=()=>this.go('memory');$('mTitle').onclick=()=>this.go('chats');},
   deb(fn,ms){let t;return function(){const a=arguments;clearTimeout(t);t=setTimeout(()=>fn.apply(null,a),ms);};},
-  go(s){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('on'));$('s-'+s).classList.add('on');
+  go(s){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('on'));
+    const target=$('s-'+s);if(!target)return;target.classList.add('on');
     document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
     if(s==='system'){this.renderSources();this.renderCache();this.renderSys();}
     if(s==='memory')this.renderMemory();if(s==='mind')this.renderMind();if(s==='chats')this.renderChats();
@@ -1514,10 +1629,11 @@ const UI={
   syncToggles(){$('soundBtn').textContent=Sound.on?'🔔':'🔕';$('soundBtn').classList.toggle('off',!Sound.on);
     $('ttsBtn').textContent=this.tts?'🔊':'🔇';$('ttsBtn').classList.toggle('off',!this.tts);
     $('themeBtn').textContent=document.documentElement.getAttribute('data-theme')==='paper'?'◐':'◑';},
-  syncSend(){const b=$('sendBtn');b.classList.toggle('stop',this.busy);b.classList.toggle('fill',!this.busy);b.textContent=this.busy?'■':'➤';b.title=this.busy?'Остановить':'Отправить';},
+  syncSend(){const b=$('sendBtn');b.classList.toggle('stop',this.busy);b.classList.toggle('fill',!this.busy);
+    b.textContent=this.busy?'■':'➤';b.title=this.busy?'Остановить':'Отправить';},
   syncCfg(){const c=Reasoner.cfg;
-    [['cDepth','depth','vDepth',c.depth],['cSections','sections','vSections',c.sections],['cFacts','facts','vFacts',c.facts],
-     ['cRows','rows','vRows',c.rows],['cType','type','vType',c.type]].forEach(([id,k,vid,v])=>{$(id).value=v;$(vid).textContent=v;});
+    [['cDepth','vDepth',c.depth],['cSections','vSections',c.sections],['cFacts','vFacts',c.facts],
+     ['cRows','vRows',c.rows],['cType','vType',c.type]].forEach(([id,vid,v])=>{$(id).value=v;$(vid).textContent=v;});
     $('cThresh').value=c.thresh;$('vThresh').textContent=c.thresh.toFixed(2);
     $('cLen').value=c.len;$('cTone').value=c.tone;$('cLang').value=c.lang;
     [['cDeep','deep'],['cWikidata','wikidata'],['cHop','hop'],['cDisamb','disamb'],['cVerify','verify'],['cCross','cross'],
@@ -1537,8 +1653,8 @@ const UI={
     $('thread').appendChild(w);this.scroll();return w;},
   renderThread(){$('thread').innerHTML='';const c=Chats.cur();
     if(!c||!c.messages.length){
-      const w=this.bubble('bot',md('Привет. Я **GmOne**.\n\nТеперь я читаю **нужные разделы** статей, а не только вступление, беру **точные факты** из Wikidata и **проверяю** каждое предложение источником. Если название неоднозначно — уточню.\n\nПопробуй: «почему небо голубое», «население Минска», «столица страны, где родился Тесла».'));
-      this.suggest(w,['Почему небо голубое?','Население Минска','Меркурий','Столица страны, где родился Тесла']);
+      const w=this.bubble('bot',md('Привет. Я **GmOne**.\n\nЧитаю **нужные разделы** статей, беру **точные факты** из Wikidata и **сверяю** каждое предложение с текстом источника. Если название неоднозначно — уточню.\n\nПопробуй: «почему небо голубое», «население Минска», «столица страны где родился Тесла».'));
+      this.suggest(w,['Почему небо голубое?','Население Минска','Меркурий','Столица страны где родился Тесла']);
       this.chatMeta();return;}
     c.messages.forEach(m=>{const w=this.bubble(m.role,md(m.text));if(m.role==='bot')this.decorate(w,m,m.query||'');});
     this.scroll(true);this.chatMeta();},
@@ -1559,7 +1675,7 @@ const UI={
       const box=el('div','clar');
       res.clarify.forEach((o,i)=>{
         const btn=el('button',null,`<span class="ci">${i+1}</span><span><span class="ct">${esc(o.label)}</span><span class="cd">${esc(o.desc||'без описания')}</span></span>`);
-        btn.onclick=()=>{Reasoner.forced=o;$('input').value=query||res.q&&res.q.topic||o.label;this.send();};
+        btn.onclick=()=>{Reasoner.forced=o;$('input').value=query||(res.q&&res.q.topic)||o.label;this.send();};
         box.appendChild(btn);});
       b.appendChild(box);}
     if(Reasoner.cfg.trace&&res.trace&&res.trace.length){
@@ -1567,13 +1683,12 @@ const UI={
       node.querySelector('.trace-h').onclick=()=>{node.classList.toggle('open');Sound.play('tick');};}
     if(res.hops)b.insertAdjacentHTML('beforeend',this.hopsHtml(res.hops));
     if(res.facts&&res.facts.length)b.insertAdjacentHTML('beforeend',this.factsHtml(res.facts,res.entity?res.entity.label:'Wikidata'));
-    if(res.conflicts&&res.conflicts.length){
-      const c=el('div','conflict','<b>! Источники расходятся</b>'+res.conflicts.map(x=>`<div>${esc(x.label)}: <span>${esc(x.a)}</span> ↔ <span>${esc(x.b)}</span></div>`).join(''));
-      b.appendChild(c);}
+    if(res.conflicts&&res.conflicts.length)
+      b.appendChild(el('div','conflict','<b>! Источники расходятся</b>'+res.conflicts.map(x=>`<div>${esc(x.label)}: <span>${esc(x.a)}</span> ↔ <span>${esc(x.b)}</span></div>`).join('')));
     if(res.verified&&res.verified.total&&Reasoner.cfg.verify){
       const v=el('button','ver'+(res.verified.ok<res.verified.total?' part':''),`✓ ${res.verified.ok}/${res.verified.total} подтверждено источником`);
       v.onclick=()=>{if(res.sources&&res.sources[0])this.openSrc(res.sources[0]);};b.appendChild(v);}
-    if(res.conf!=null&&res.kind!=='chat'&&res.kind!=='memory'&&res.kind!=='clarify'){
+    if(res.conf!=null&&['chat','memory','clarify'].indexOf(res.kind)<0){
       const cls=res.conf>.6?'':res.conf>.35?'mid':'low';
       const c=el('div','conf',`<span>Уверенность</span><div class="cbar"><i class="cfill ${cls}"></i></div><span>${Math.round(res.conf*100)}%</span>${res.ms?`<span style="margin-left:auto">${res.ms} мс</span>`:''}`);
       b.appendChild(c);requestAnimationFrame(()=>{c.querySelector('.cfill').style.width=Math.round(res.conf*100)+'%';});}
@@ -1588,7 +1703,7 @@ const UI={
       if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>Toast.show('Скопировано','ok',1400)).catch(()=>Toast.show('Не удалось','err'));
       else Toast.show('Копирование недоступно','warn');};
     acts.appendChild(copy);
-    if(res.kind==='knowledge'||res.kind==='partial'||res.kind==='hop'){
+    if(['knowledge','partial','hop'].indexOf(res.kind)>=0){
       const key=hash(query+'|'+(res.text||'').slice(0,60));
       const up=el('button','act','✓ Точно'),dn=el('button','act','✕ Мимо'),star=el('button','act','☆ В память');
       up.onclick=()=>{if(this.voted.has(key))return;this.voted.add(key);up.classList.add('on');dn.remove();
@@ -1596,7 +1711,7 @@ const UI={
       dn.onclick=()=>{if(this.voted.has(key))return;this.voted.add(key);dn.classList.add('bad');up.remove();
         const ck=Cache.key(query,Reasoner.cfg);if(Cache.data[ck]){delete Cache.data[ck];Cache.save();}
         Toast.show('Убрал неточный ответ из кэша','warn',2600);};
-      star.onclick=()=>{const m=Memory.add(res.text.slice(0,220),'note','answer');
+      star.onclick=()=>{const m=Memory.add(String(res.text).slice(0,220),'note','answer');
         star.textContent=m?'★ Сохранено':'★ Уже есть';star.classList.add('on');Toast.show(m?'Ответ в памяти':'Уже в памяти',m?'ok':'info');};
       acts.appendChild(up);acts.appendChild(dn);acts.appendChild(star);
       const re=el('button','act','↻ Переспросить');
@@ -1608,9 +1723,14 @@ const UI={
   suggest(w,items){const row=el('div','sug');
     items.forEach(t=>{const b=el('button',null,esc(t));b.onclick=()=>{$('input').value=t;this.send();};row.appendChild(b);});
     w.querySelector('.bub').appendChild(row);},
+  stop(){this._gen++;Reasoner.abort=true;this.busy=false;this.syncSend();
+    const th=$('thread').querySelector('.msg.bot:last-child .think');
+    if(th)th.closest('.msg').remove();
+    this.status(navigator.onLine?'Готов':'Офлайн',false);Toast.show('Генерация остановлена','warn',1800);},
   async send(){
     const text=$('input').value.trim();if(!text||this.busy)return;
     if(text.charAt(0)==='/'){$('input').value='';this.command(text);return;}
+    const gen=++this._gen;
     this.busy=true;this.syncSend();$('input').value='';
     this.bubble('user',md(text));Chats.push('user',{text});Sound.play('send');
     const th=el('div','msg bot',LOGO({think:true,cls:'ava',style:'width:40px;height:40px;color:var(--ink)'})+`<div class="bub"><div class="think"><span class="tt">Разбираю вопрос</span><span class="dots"><i></i><i></i><i></i></span></div></div>`);
@@ -1620,14 +1740,17 @@ const UI={
     this.status('Думаю…',true);
     let res;
     try{res=await Reasoner.answer(text);}catch(e){console.error(e);res={text:'Внутренняя ошибка при обработке. Попробуй переформулировать.',conf:.1,sources:[],kind:'none',trace:Reasoner.trace.slice()};}
-    clearInterval(st);th.remove();
+    clearInterval(st);
+    if(gen!==this._gen){th.remove();return;}
+    th.remove();
     const w=el('div','msg bot',LOGO({cls:'ava',style:'width:40px;height:40px;color:var(--ink)'})+`<div class="bub"><span class="tx"></span><span class="cur"></span></div>`);
     $('thread').appendChild(w);
     const span=w.querySelector('.tx'),cur=w.querySelector('.cur');
     const cite=s=>s.replace(/\[(\d+)\]/g,(m,d)=>`<span class="cite" data-n="${d}">${d}</span>`);
-    if(RM||Reasoner.cfg.type===0||Reasoner.abort)span.innerHTML=cite(md(res.text));
-    else{const words=res.text.split(' ');let acc='';
-      for(let i=0;i<words.length;i++){if(Reasoner.abort){acc=res.text;span.innerHTML=cite(md(acc));break;}
+    if(RM||Reasoner.cfg.type===0)span.innerHTML=cite(md(res.text));
+    else{const words=String(res.text).split(' ');let acc='';
+      for(let i=0;i<words.length;i++){
+        if(gen!==this._gen){cur.remove();w.remove();return;}
         acc+=(i?' ':'')+words[i];span.innerHTML=cite(md(acc));if(i%3===0)this.scroll();await sleep(Reasoner.cfg.type);}
       span.innerHTML=cite(md(res.text));}
     cur.remove();
@@ -1638,36 +1761,41 @@ const UI={
     this.scroll();Sound.play(res.conf>.4?'get':'err');this.speak(res.text);
     this.netState();this.renderMind();this.renderMemory();this.renderSys();
     this.status(res.fromCache?'Из кэша':'Готов',false);
-    setTimeout(()=>this.status(navigator.onLine?'Готов':'Офлайн',false),2200);
+    setTimeout(()=>{if(!this.busy)this.status(navigator.onLine?'Готов':'Офлайн',false);},2200);
     this.busy=false;this.syncSend();},
   command(t){const parts=t.slice(1).split(' '),cmd=parts[0].toLowerCase(),arg=parts.slice(1).join(' ').trim();
-    this.bubble('user',md(t));Chats.push('user',{text:t});let out='',extra=null;
-    if(cmd==='help')out='### Команды\n\n- **/calc** `12*(3+4)`\n- **/entity** `Минск` — карточка фактов Wikidata\n- **/hop** `столица страны где родился Тесла` — цепочка вывода\n- **/time** · **/memory** · **/sources** · **/stats**\n- **/forget** · **/export** · **/clear**';
+    this.bubble('user',md(t));Chats.push('user',{text:t});let out='';
+    if(cmd==='help')out='### Команды\n\n- **/calc** `12*(3+4)`\n- **/entity** `Минск` — карточка фактов\n- **/hop** `столица страны где родился Тесла`\n- **/time** · **/memory** · **/sources** · **/stats**\n- **/forget** · **/export** · **/clear**';
     else if(cmd==='calc'){const v=Calc.eval(arg);out=v!==null?`**${arg} = ${Calc.fmt(v)}**`:'Не разобрал. Пример: `/calc 15% от 2400`';}
     else if(cmd==='time'){const d=new Date();out=`**${d.toLocaleTimeString('ru-RU')}**\n${d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`;}
-    else if(cmd==='entity'){
-      if(!arg)out='Использование: `/entity Минск`';
-      else{this.busy=true;this.syncSend();
-        (async()=>{const f=await WD.search(arg,'ru');
-          if(!f.length){this.bubble('bot',md('Сущность не найдена.'));}
-          else{const r=await WD.facts(f[0].id,'general',10);
-            const w=this.bubble('bot',md(`**${f[0].label}**${f[0].description?' — '+f[0].description:''}`));
-            w.querySelector('.bub').insertAdjacentHTML('beforeend',this.factsHtml(r.rows,f[0].label));
-            const row=el('div','srcs');const b=el('button','src',`<i>1</i><span>Wikidata · ${esc(f[0].label)}</span>`);
-            b.onclick=()=>window.open('https://www.wikidata.org/wiki/'+f[0].id,'_blank','noopener');row.appendChild(b);
-            w.querySelector('.bub').appendChild(row);}
-          this.busy=false;this.syncSend();this.scroll();})();
-        return;}}
-    else if(cmd==='hop'){
-      if(!arg)out='Использование: `/hop столица страны где родился Тесла`';
-      else{this.busy=true;this.syncSend();
-        (async()=>{const r=await Hop.run(arg,QA.analyze(arg),Reasoner.cfg);
-          if(!r||!r.ok){this.bubble('bot',md('Цепочка не прошла: '+(r?r.reason:'не разобран запрос')));}
-          else{const w=this.bubble('bot',md(`**${r.finalText}**${r.finalDesc?' — '+r.finalDesc:''}`));
-            w.querySelector('.bub').insertAdjacentHTML('beforeend',this.hopsHtml(r.hops));
-            if(r.facts&&r.facts.length)w.querySelector('.bub').insertAdjacentHTML('beforeend',this.factsHtml(r.facts,r.finalText));}
-          this.busy=false;this.syncSend();this.scroll();})();
-        return;}}
+    else if(cmd==='entity'||cmd==='hop'){
+      if(!arg){out='Использование: `/entity Минск` или `/hop столица страны где родился Тесла`';}
+      else{const gen=++this._gen;this.busy=true;this.syncSend();
+        (async()=>{
+          try{
+            if(cmd==='entity'){
+              const f=await WD.search(arg,'ru');
+              if(gen!==this._gen)return;
+              if(!f.length)this.bubble('bot',md('Сущность не найдена.'));
+              else{const r=await WD.facts(f[0].id,'general',10);
+                if(gen!==this._gen)return;
+                const w=this.bubble('bot',md(`**${f[0].label}**${f[0].description?' — '+f[0].description:''}`));
+                w.querySelector('.bub').insertAdjacentHTML('beforeend',this.factsHtml(r.rows,f[0].label));
+                const row=el('div','srcs');const b=el('button','src',`<i>1</i><span>Wikidata · ${esc(f[0].label)}</span>`);
+                b.onclick=()=>window.open('https://www.wikidata.org/wiki/'+f[0].id,'_blank','noopener');row.appendChild(b);
+                w.querySelector('.bub').appendChild(row);}
+            }else{
+              const r=await Hop.run(arg,QA.analyze(arg));
+              if(gen!==this._gen)return;
+              if(!r||!r.ok)this.bubble('bot',md('Цепочка не прошла: '+(r?r.reason:'не разобран запрос')));
+              else{const w=this.bubble('bot',md(`**${r.finalText}**${r.finalDesc?' — '+r.finalDesc:''}`));
+                w.querySelector('.bub').insertAdjacentHTML('beforeend',this.hopsHtml(r.hops));
+                if(r.facts&&r.facts.length)w.querySelector('.bub').insertAdjacentHTML('beforeend',this.factsHtml(r.facts,r.finalText));}
+            }
+          }catch(e){this.bubble('bot',md('Ошибка: '+e.message));}
+          if(gen===this._gen){this.busy=false;this.syncSend();}
+          this.scroll();})();
+        this.bubble('bot',md('Запрос отправлен…'));return;}}
     else if(cmd==='memory')out=Memory.items.length?'### Я помню\n\n'+Memory.items.slice(0,15).map(m=>`- ${m.text}`).join('\n'):'Память пуста.';
     else if(cmd==='sources')out='### Источники\n\n'+Sources.list.map(s=>`- **${s.name}** — ${s.state==='ok'?'доступен ('+s.lat+' мс)':s.state==='err'?'недоступен':'не проверен'}`).join('\n')+`\n\nЗапросов: ${Net.stats.calls} · повторов: ${Net.stats.retries} · ошибок: ${Net.stats.fails}`;
     else if(cmd==='stats'){const all=Chats.list.reduce((a,c)=>a+c.messages.length,0);
@@ -1684,7 +1812,7 @@ const UI={
       c.messages.map(m=>`[${m.role==='user'?'Я':'GmOne'}]\n${m.text}`+(m.sources?'\nИсточники: '+m.sources.map(s=>s.title+(s.section?' / '+s.section:'')).join('; '):'')).join('\n\n');
     this.dl(t,'gmone-'+c.title.slice(0,20).replace(/[^\wа-яё]/gi,'-')+'.txt','text/plain');Toast.show('Диалог выгружен','ok');},
   speak(t){if(!this.tts||!window.speechSynthesis)return;
-    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\[\d+\]/g,'').replace(/[*_`#>]/g,'').slice(0,600));u.lang='ru-RU';u.rate=1.03;speechSynthesis.speak(u);}catch(e){}},
+    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\[\d+\]/g,'').replace(/[*_`#>]/g,'').slice(0,600));u.lang='ru-RU';u.rate=1.03;speechSynthesis.speak(u);}catch(e){}},
   voice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!SR){Toast.show('Голосовой ввод не поддерживается','warn');return;}
     if(this._rec){try{this._rec.stop();}catch(e){}this._rec=null;$('micBtn').classList.remove('rec');return;}
@@ -1707,7 +1835,7 @@ const UI={
     let extra='';
     if(res.hops)extra+=this.hopsHtml(res.hops);
     if(res.facts&&res.facts.length)extra+=this.factsHtml(res.facts,res.entity?res.entity.label:'Wikidata');
-    if(res.clarify)extra+='<div class="clar">'+res.clarify.map((o,i)=>`<button><span class="ci">${i+1}</span><span><span class="ct">${esc(o.label)}</span><span class="cd">${esc(o.desc||'')}</span></span></button>`).join('')+'</div>';
+    if(res.clarify)extra+='<div class="clar">'+res.clarify.map((o,i)=>`<button type="button"><span class="ci">${i+1}</span><span><span class="ct">${esc(o.label)}</span><span class="cd">${esc(o.desc||'')}</span></span></button>`).join('')+'</div>';
     $('pvExtra').innerHTML=extra;
     $('pvTrace').innerHTML=this.traceHtml(res.trace);
     const tn=$('pvTrace').querySelector('.trace');
@@ -1720,7 +1848,7 @@ const UI={
     $('typeChart').innerHTML=ent.length?ent.map(([t,n])=>`<div class="brow"><span>${QA.label(t)}</span><div class="bar"><i data-w="${Math.round(n/max*100)}"></i></div><b>${n}</b></div>`).join(''):'<div style="color:var(--faint);font-size:12px">Задай первый вопрос.</div>';
     requestAnimationFrame(()=>$('typeChart').querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%'));},
   chFiltered(){const q=this.chFilter.q.toLowerCase();
-    let l=Chats.list.filter(c=>!q||c.title.toLowerCase().indexOf(q)>=0||c.messages.some(m=>String(m.text).toLowerCase().indexOf(q)>=0));
+    const l=Chats.list.filter(c=>!q||c.title.toLowerCase().indexOf(q)>=0||c.messages.some(m=>String(m.text).toLowerCase().indexOf(q)>=0));
     const s=this.chFilter.sort;
     l.sort((a,b)=>s==='alpha'?a.title.localeCompare(b.title,'ru'):s==='size'?b.messages.length-a.messages.length:b.updated-a.updated);
     return l;},
@@ -1729,7 +1857,7 @@ const UI={
   renderChats(){const l=this.chFiltered(),host=$('chList');
     if(!l.length)host.innerHTML=`<div class="empty">${LOGO({bare:true,style:'width:72px;height:72px;margin:0 auto 16px;color:var(--line2)'})}<b>Ничего не найдено</b>Измени запрос или создай диалог.</div>`;
     else host.innerHTML=l.map(c=>{const act=c.id===Chats.active;
-      const last=c.messages.length?c.messages[c.messages.length-1].text.slice(0,90):'Пусто';
+      const last=c.messages.length?String(c.messages[c.messages.length-1].text).slice(0,90):'Пусто';
       return `<article class="item ${this.chSel.has(c.id)?'sel':''}" data-id="${c.id}">
         <button class="tick ${this.chSel.has(c.id)?'on':''}" data-act="sel">✓</button>
         <div class="iicon">${act?'◉':'▤'}</div>
@@ -1767,7 +1895,7 @@ const UI={
       <div class="dsec"><div class="lab">Сообщения</div>
       ${c.messages.length?c.messages.slice(-30).map(m=>`<div class="msgmini"><b>${m.role==='user'?'Я':'GmOne'}</b>${esc(String(m.text).slice(0,180))}${String(m.text).length>180?'…':''}</div>`).join(''):'<div style="color:var(--faint);font-size:12.5px">Пусто</div>'}</div>
       <div class="dsec" style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn fill" id="drGo">◉ Перейти</button><button class="btn bad" id="drDel">🗑 Удалить</button></div>`;
-    $('drawer').classList.add('on');$('drScrim').classList.add('on');
+    this.openDr();
     $('drGo').onclick=()=>{Chats.active=c.id;Chats.save();this.renderThread();this.closeDr();this.go('chat');};
     $('drDel').onclick=async()=>{if(await Modal.confirm({icon:'▤',title:'Удалить?',text:esc(c.title),ok:'Удалить',danger:true})){this.closeDr();Chats.remove([c.id]);}};},
   memCats(){const cats=[['all','Все','▣'],['profile','О тебе','◉'],['preference','Предпочтения','◈'],['project','Проекты','⬡'],['fact','Факты','▤'],['note','Заметки','✎']];
@@ -1775,7 +1903,7 @@ const UI={
       if(id!=='all'&&!n)return '';return `<button class="chip ${this.memFilter.cat===id?'on':''}" data-cat="${id}">${ic} ${label} ${n}</button>`;}).join('');
     $('memChips').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;this.memFilter.cat=b.dataset.cat;this.renderMemory();};},
   memFiltered(){const q=this.memFilter.q.toLowerCase();
-    let l=Memory.items.filter(m=>{if(this.memFilter.cat!=='all'&&m.cat!==this.memFilter.cat)return false;return !q||m.text.toLowerCase().indexOf(q)>=0;});
+    const l=Memory.items.filter(m=>{if(this.memFilter.cat!=='all'&&m.cat!==this.memFilter.cat)return false;return !q||m.text.toLowerCase().indexOf(q)>=0;});
     const s=this.memFilter.sort;
     l.sort((a,b)=>s==='used'?(b.uses||0)-(a.uses||0):s==='alpha'?a.text.localeCompare(b.text,'ru'):b.created-a.created);
     return l;},
@@ -1811,25 +1939,26 @@ const UI={
       <div class="kv"><span>Создана</span><b>${new Date(m.created).toLocaleString('ru-RU')}</b></div>
       <div class="kv"><span>Использована</span><b>${m.uses||0}</b></div></div>
       <div class="dsec"><div class="lab">Изменить</div>
-      <div class="fr"><label>Текст</label><textarea class="fld" id="drText">${esc(m.text)}</textarea></div>
-      <div class="fr"><label>Категория</label><select class="fld" id="drCat">${['profile','preference','project','fact','note'].map(c=>`<option ${c===m.cat?'selected':''} value="${c}">${c}</option>`).join('')}</select></div></div>
+      <div class="fr"><label for="drText">Текст</label><textarea class="fld" id="drText">${esc(m.text)}</textarea></div>
+      <div class="fr"><label for="drCat">Категория</label><select class="fld" id="drCat">${['profile','preference','project','fact','note'].map(c=>`<option ${c===m.cat?'selected':''} value="${c}">${c}</option>`).join('')}</select></div></div>
       <div class="dsec" style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn fill" id="drSave">💾 Сохранить</button><button class="btn bad" id="drDel">🗑 Удалить</button></div>`;
-    $('drawer').classList.add('on');$('drScrim').classList.add('on');
+    this.openDr();
     $('drSave').onclick=()=>{const t=$('drText').value.trim();if(t.length<3){Toast.show('Слишком коротко','warn');return;}
       m.text=t;m.cat=$('drCat').value;Memory.save();this.renderMemory();this.closeDr();Toast.show('Обновлено','ok');};
     $('drDel').onclick=async()=>{if(await Modal.confirm({icon:'▣',title:'Удалить?',text:esc(m.text),ok:'Удалить',danger:true})){this.closeDr();Memory.remove([m.id]);}};},
+  /* ИСПРАВЛЕНО: подсветка по нормализованному тексту — раньше indexOf часто не находил */
   openSrc(s){$('drKind').textContent='Источник · '+(s.lang||'').toUpperCase()+(s.section?' · '+s.section:'');
     $('drTitle').textContent=s.title;
-    let body=esc(s.text||'');
-    if(s.sentences&&s.sentences.length){
-      s.sentences.forEach(sent=>{const e=esc(sent);const i=body.indexOf(e);
-        if(i>=0)body=body.slice(0,i)+'<mark>'+e+'</mark>'+body.slice(i+e.length);});}
+    let body=esc(flat(s.text||''));
+    (s.sentences||[]).forEach(sent=>{const e=esc(flat(sent));if(!e)return;
+      const i=body.indexOf(e);if(i>=0)body=body.slice(0,i)+'<mark>'+e+'</mark>'+body.slice(i+e.length);});
     $('drBody').innerHTML=`<div class="dsec"><div class="lab">Подтверждающий фрагмент</div><div class="srctext">${body||'Текст недоступен'}</div></div>
       ${s.url?`<button class="btn fill" id="drOpen">↗ Открыть оригинал</button>`:''}`;
-    $('drawer').classList.add('on');$('drScrim').classList.add('on');
+    this.openDr();
     if($('drOpen'))$('drOpen').onclick=()=>window.open(s.url,'_blank','noopener');
     const m=$('drBody').querySelector('mark');if(m)setTimeout(()=>m.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'}),200);},
-  closeDr(){$('drawer').classList.remove('on');$('drScrim').classList.remove('on');},
+  openDr(){$('drawer').classList.add('on');$('drScrim').classList.add('on');Focus.push($('drawer'));setTimeout(()=>$('drClose').focus(),80);},
+  closeDr(){$('drawer').classList.remove('on');$('drScrim').classList.remove('on');Focus.pop();},
   renderSources(){$('srcCards').innerHTML=Sources.list.map(s=>`<div class="scard">
       <div class="shead"><div class="sicon">${s.icon}</div><div class="sname">${s.name}</div><span class="pillst ${s.state}">${s.state==='ok'?'доступен':s.state==='err'?'ошибка':'не проверен'}</span></div>
       <p>${s.desc}</p>${s.lat?`<div class="lat">${s.lat} мс</div>`:''}</div>`).join('');},
@@ -1850,21 +1979,21 @@ const UI={
     setTimeout(()=>URL.revokeObjectURL(u),1500);}catch(e){Toast.show('Не удалось выгрузить','err');}},
   onboard(){const steps=[
       {t:'Чернила на бумаге',s:'Интерфейс из двух цветов логотипа.',l:'Толстый контур, скруглённые формы, штампованные тени.<br><br>Кнопка <b>◐</b> переключает тему: бумага ↔ чернила.'},
-      {t:'Читаю разделы, не вступление',s:'Главное улучшение движка.',l:'Под «почему» беру <b>механизм</b>, под «как» — <b>устройство</b>, под «когда» — <b>историю</b>.<br><br>Раньше брался только первый абзац — теперь ответ ищется там, где он действительно есть.'},
-      {t:'Точные факты и цепочки',s:'Даты и числа — из структуры.',l:'<b>Население Минска</b> придёт из Wikidata, а не из прозы.<br><br><b>«Столица страны, где родился Тесла»</b> — иду по связям шаг за шагом и показываю цепочку.'},
-      {t:'Проверка и честность',s:'Каждое предложение подтверждено.',l:'Клик по цитате открывает <b>фрагмент статьи</b> с подсветкой.<br><br>Если статья и Wikidata расходятся — покажу оба значения. Если название неоднозначно — уточню.'}];
+      {t:'Читаю разделы, не вступление',s:'Главное в движке.',l:'Под «почему» беру <b>механизм</b>, под «как» — <b>устройство</b>, под «когда» — <b>историю</b>.'},
+      {t:'Точные факты и цепочки',s:'Даты и числа — из структуры.',l:'<b>Население Минска</b> придёт из Wikidata.<br><br><b>«Столица страны где родился Тесла»</b> — иду по связям и показываю цепочку.'},
+      {t:'Проверка и самопроверка',s:'Всё подтверждено и протестировано.',l:'Клик по цитате открывает фрагмент с подсветкой.<br><br>В разделе <b>Система</b> есть кнопка <b>Прогнать тесты</b> — 33 локальные проверки движка.'}];
     let i=0;
     const paint=()=>{const s=steps[i];$('obTitle').textContent=s.t;$('obText').textContent=s.s;$('obList').innerHTML=s.l;
       $('obDots').innerHTML=steps.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');
       $('obNext').textContent=i===steps.length-1?'Начать':'Дальше';};
-    const done=()=>{$('onboard').classList.remove('on');DB.set('ob9',true);};
+    const done=()=>{$('onboard').classList.remove('on');DB.set('ob91',true);Focus.pop();};
     $('obNext').onclick=()=>{if(i<steps.length-1){i++;paint();Sound.play('tick');}else{done();Sound.play('done');}};
-    $('obSkip').onclick=done;paint();$('onboard').classList.add('on');}};
+    $('obSkip').onclick=done;paint();$('onboard').classList.add('on');Focus.push($('onboard'));}};
 
 document.addEventListener('DOMContentLoaded',()=>{
   try{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}}catch(e){}
   try{UI.init();}catch(e){console.error(e);Toast.show('Ошибка запуска: '+e.message,'err',6000);}});
-window.GmOne={UI,Reasoner,Memory,Cache,Chats,Wiki,WD,Hop,Sense};
+window.GmOne={UI,Reasoner,Memory,Cache,Chats,Wiki,WD,Hop,Sense,Tests,Calc,Lang,QA};
 </script>
 </body>
 </html>
